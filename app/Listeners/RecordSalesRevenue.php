@@ -3,11 +3,11 @@
 namespace App\Listeners;
 
 use App\Events\SalesOrderDelivered;
-use Modules\Finance\Models\Journal;
-use Modules\Finance\Models\JournalEntry;
-use Modules\Finance\Models\Account;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Finance\Models\Account;
+use Modules\Finance\Models\Journal;
+use Modules\Finance\Models\JournalEntry;
 
 class RecordSalesRevenue
 {
@@ -30,8 +30,9 @@ class RecordSalesRevenue
             $salesRevenueAccount = Account::where('code', '4000')->first(); // Sales Revenue
             $taxPayableAccount = Account::where('code', '2100')->first(); // Tax Payable
 
-            if (!$accountsReceivable || !$salesRevenueAccount) {
+            if (! $accountsReceivable || ! $salesRevenueAccount) {
                 Log::warning('Required accounts not found for sales journal entry');
+
                 return;
             }
 
@@ -78,7 +79,7 @@ class RecordSalesRevenue
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error recording sales revenue: ' . $e->getMessage());
+            Log::error('Error recording sales revenue: '.$e->getMessage());
             throw $e;
         }
     }

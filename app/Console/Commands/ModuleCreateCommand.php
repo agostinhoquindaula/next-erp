@@ -33,6 +33,7 @@ class ModuleCreateCommand extends Command
 
         if (File::exists($modulePath)) {
             $this->error("Module {$moduleName} already exists!");
+
             return 1;
         }
 
@@ -60,7 +61,7 @@ class ModuleCreateCommand extends Command
             'description' => "The {$moduleName} module",
             'version' => '1.0.0',
             'enabled' => true,
-            'dependencies' => []
+            'dependencies' => [],
         ];
 
         File::put(
@@ -114,7 +115,7 @@ class {$moduleName}ServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \$this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
-        \$this->loadViewsFrom(__DIR__ . '/../resources/views', '" . strtolower($moduleName) . "');
+        \$this->loadViewsFrom(__DIR__ . '/../resources/views', '".strtolower($moduleName)."');
         \$this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
     }
 }";
@@ -130,7 +131,7 @@ use Illuminate\\Support\\Facades\\Route;
 use Modules\\{$moduleName}\\Http\\Controllers\\{$moduleName}Controller;
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/{$moduleName}', [{$moduleName}Controller::class, 'index'])->name('" . strtolower($moduleName) . ".index');
+    Route::get('/{$moduleName}', [{$moduleName}Controller::class, 'index'])->name('".strtolower($moduleName).".index');
 });";
 
         File::put("{$modulePath}/routes/web.php", $webContent);
@@ -177,7 +178,7 @@ class {$moduleName}Controller extends Controller
 {
     public function index()
     {
-        return view('" . strtolower($moduleName) . "::index');
+        return view('".strtolower($moduleName)."::index');
     }
 }";
 

@@ -2,9 +2,8 @@
 
 namespace Modules\Production\Filament\Resources\ProductionResource\Pages;
 
-use Modules\Production\Filament\Resources\ProductionResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Production\Filament\Resources\ProductionResource;
 
 class CreateProduction extends CreateRecord
 {

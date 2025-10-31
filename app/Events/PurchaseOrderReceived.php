@@ -2,9 +2,9 @@
 
 namespace App\Events;
 
-use Modules\Purchasing\Models\PurchaseOrder;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Modules\Purchasing\Models\PurchaseOrder;
 
 class PurchaseOrderReceived
 {

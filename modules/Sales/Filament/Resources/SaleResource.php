@@ -2,20 +2,20 @@
 
 namespace Modules\Sales\Filament\Resources;
 
-use Modules\Sales\Models\Sale;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Sales\Filament\Resources\SaleResource\Pages;
+use Modules\Sales\Models\Sale;
 
 class SaleResource extends Resource
 {
     protected static ?string $model = Sale::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Sales';
 
     public static function form(Form $form): Form

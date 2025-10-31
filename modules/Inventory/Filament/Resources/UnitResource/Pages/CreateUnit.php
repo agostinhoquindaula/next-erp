@@ -3,8 +3,8 @@
 namespace Modules\Inventory\Filament\Resources\UnitResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Inventory\Filament\Resources\UnitResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\UnitResource;
 
 class CreateUnit extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateUnit extends CreateRecord
     {
         ActivityLog::log(
             'unit_created',
-            'Created unit: ' . $this->record->name . ' (' . $this->record->short_name . ')',
+            'Created unit: '.$this->record->name.' ('.$this->record->short_name.')',
             $this->record
         );
     }

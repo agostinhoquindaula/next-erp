@@ -5,13 +5,14 @@ namespace App\Filament\Widgets;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use Modules\Inventory\Models\Product;
 use Illuminate\Support\Facades\DB;
+use Modules\Inventory\Models\Product;
 
 class LowStockProducts extends BaseWidget
 {
     protected static ?int $sort = 4;
-    protected int | string | array $columnSpan = 'full';
+
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -47,30 +48,30 @@ class LowStockProducts extends BaseWidget
                     ->label('SKU')
                     ->searchable()
                     ->sortable(),
-                
+
                 Tables\Columns\TextColumn::make('name')
                     ->label('Product Name')
                     ->searchable()
                     ->sortable(),
-                
+
                 Tables\Columns\TextColumn::make('stockLevels.quantity')
                     ->label('Current Stock')
                     ->getStateUsing(fn ($record) => $record->stockLevels->sum('quantity'))
                     ->badge()
                     ->color('danger'),
-                
+
                 Tables\Columns\TextColumn::make('minimum_stock')
                     ->label('Min Level')
                     ->badge()
                     ->color('warning'),
-                
+
                 Tables\Columns\TextColumn::make('unit.name')
                     ->label('Unit'),
-                
+
                 Tables\Columns\TextColumn::make('category.name')
                     ->label('Category')
                     ->searchable(),
-                
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Active')
                     ->boolean(),

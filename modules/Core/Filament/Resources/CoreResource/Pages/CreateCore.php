@@ -2,9 +2,8 @@
 
 namespace Modules\Core\Filament\Resources\CoreResource\Pages;
 
-use Modules\Core\Filament\Resources\CoreResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Core\Filament\Resources\CoreResource;
 
 class CreateCore extends CreateRecord
 {

@@ -2,20 +2,20 @@
 
 namespace Modules\CRM\Filament\Resources;
 
-use Modules\CRM\Models\CRM;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\CRM\Filament\Resources\CRMResource\Pages;
+use Modules\CRM\Models\CRM;
 
 class CRMResource extends Resource
 {
     protected static ?string $model = CRM::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'CRM';
 
     public static function form(Form $form): Form

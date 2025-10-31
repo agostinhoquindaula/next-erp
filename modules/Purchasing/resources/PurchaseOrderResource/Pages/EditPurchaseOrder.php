@@ -2,9 +2,9 @@
 
 namespace Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
 
-use Modules\Purchasing\Resources\PurchaseOrderResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Purchasing\Resources\PurchaseOrderResource;
 
 class EditPurchaseOrder extends EditRecord
 {

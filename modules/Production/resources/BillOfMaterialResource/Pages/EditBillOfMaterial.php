@@ -2,9 +2,9 @@
 
 namespace Modules\Production\Resources\BillOfMaterialResource\Pages;
 
-use Modules\Production\Resources\BillOfMaterialResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Production\Resources\BillOfMaterialResource;
 
 class EditBillOfMaterial extends EditRecord
 {

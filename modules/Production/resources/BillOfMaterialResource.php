@@ -2,18 +2,18 @@
 
 namespace Modules\Production\Resources;
 
-use Modules\Production\Resources\BillOfMaterialResource\Pages;
-use Modules\Production\Models\BillOfMaterial;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
+use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Modules\Production\Models\BillOfMaterial;
+use Modules\Production\Resources\BillOfMaterialResource\Pages;
 
 class BillOfMaterialResource extends Resource
 {
@@ -127,7 +127,7 @@ class BillOfMaterialResource extends Resource
 
                                 Forms\Components\Placeholder::make('total_cost')
                                     ->label('Total')
-                                    ->content(fn (Get $get): string => '$' . number_format($get('total_cost') ?? 0, 2)),
+                                    ->content(fn (Get $get): string => '$'.number_format($get('total_cost') ?? 0, 2)),
 
                                 Forms\Components\TextInput::make('notes')
                                     ->columnSpan(2)

@@ -2,11 +2,11 @@
 
 namespace Modules\Production\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Inventory\Models\Product;
 use Modules\Inventory\Models\Warehouse;
 
@@ -95,6 +95,7 @@ class WorkOrder extends Model
         if ($this->planned_quantity == 0) {
             return 0;
         }
+
         return ($this->produced_quantity / $this->planned_quantity) * 100;
     }
 
@@ -110,7 +111,7 @@ class WorkOrder extends Model
 
         static::creating(function ($wo) {
             if (empty($wo->wo_number)) {
-                $wo->wo_number = 'WO-' . date('Ymd') . '-' . str_pad(
+                $wo->wo_number = 'WO-'.date('Ymd').'-'.str_pad(
                     WorkOrder::whereDate('created_at', today())->count() + 1,
                     4,
                     '0',

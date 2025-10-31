@@ -2,9 +2,8 @@
 
 namespace Modules\Sales\Filament\Resources\SaleResource\Pages;
 
-use Modules\Sales\Filament\Resources\SaleResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Sales\Filament\Resources\SaleResource;
 
 class CreateSale extends CreateRecord
 {

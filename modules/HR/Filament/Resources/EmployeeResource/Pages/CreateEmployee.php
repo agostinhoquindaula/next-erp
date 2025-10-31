@@ -2,9 +2,8 @@
 
 namespace Modules\HR\Filament\Resources\EmployeeResource\Pages;
 
-use Modules\HR\Filament\Resources\EmployeeResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\HR\Filament\Resources\EmployeeResource;
 
 class CreateEmployee extends CreateRecord
 {

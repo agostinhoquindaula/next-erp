@@ -3,8 +3,8 @@
 namespace Modules\Purchasing\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Vendor extends Model
 {
@@ -69,7 +69,7 @@ class Vendor extends Model
 
         static::creating(function ($vendor) {
             if (empty($vendor->code)) {
-                $vendor->code = 'VEN-' . str_pad(
+                $vendor->code = 'VEN-'.str_pad(
                     (Vendor::withTrashed()->max('id') ?? 0) + 1,
                     6,
                     '0',

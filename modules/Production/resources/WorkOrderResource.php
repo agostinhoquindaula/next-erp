@@ -2,18 +2,17 @@
 
 namespace Modules\Production\Resources;
 
-use Modules\Production\Resources\WorkOrderResource\Pages;
-use Modules\Production\Resources\WorkOrderResource\RelationManagers;
-use Modules\Production\Models\WorkOrder;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Support\Colors\Color;
+use Modules\Production\Models\WorkOrder;
+use Modules\Production\Resources\WorkOrderResource\Pages;
+use Modules\Production\Resources\WorkOrderResource\RelationManagers;
 
 class WorkOrderResource extends Resource
 {
@@ -64,7 +63,7 @@ class WorkOrderResource extends Resource
                             ->searchable()
                             ->preload()
                             ->required()
-                            ->disabled(fn (Forms\Get $get) => !empty($get('bom_id'))),
+                            ->disabled(fn (Forms\Get $get) => ! empty($get('bom_id'))),
 
                         Forms\Components\Select::make('warehouse_id')
                             ->label('Warehouse')

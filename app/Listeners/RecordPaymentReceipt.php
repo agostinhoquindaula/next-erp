@@ -3,11 +3,11 @@
 namespace App\Listeners;
 
 use App\Events\InvoicePaid;
-use Modules\Finance\Models\Journal;
-use Modules\Finance\Models\JournalEntry;
-use Modules\Finance\Models\Account;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Finance\Models\Account;
+use Modules\Finance\Models\Journal;
+use Modules\Finance\Models\JournalEntry;
 
 class RecordPaymentReceipt
 {
@@ -25,8 +25,9 @@ class RecordPaymentReceipt
             $cashAccount = Account::where('code', '1000')->first(); // Cash/Bank
             $accountsReceivable = Account::where('code', '1200')->first(); // Accounts Receivable
 
-            if (!$cashAccount || !$accountsReceivable) {
+            if (! $cashAccount || ! $accountsReceivable) {
                 Log::warning('Required accounts not found for payment journal entry');
+
                 return;
             }
 
@@ -62,7 +63,7 @@ class RecordPaymentReceipt
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error recording payment receipt: ' . $e->getMessage());
+            Log::error('Error recording payment receipt: '.$e->getMessage());
             throw $e;
         }
     }

@@ -4,8 +4,8 @@ namespace Modules\Sales\Filament\Resources\PaymentResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Sales\Filament\Resources\PaymentResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\PaymentResource;
 
 class EditPayment extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditPayment extends EditRecord
     {
         ActivityLog::log(
             'payment_updated',
-            'Updated payment: ' . $this->record->payment_number,
+            'Updated payment: '.$this->record->payment_number,
             $this->record
         );
     }

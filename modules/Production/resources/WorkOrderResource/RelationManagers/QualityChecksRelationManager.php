@@ -2,7 +2,6 @@
 
 namespace Modules\Production\Resources\WorkOrderResource\RelationManagers;
 
-use Modules\Production\Models\QualityCheck;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -129,6 +128,7 @@ class QualityChecksRelationManager extends RelationManager
                 Tables\Actions\CreateAction::make()
                     ->mutateFormDataUsing(function (array $data): array {
                         $data['user_id'] = auth()->id();
+
                         return $data;
                     }),
             ])

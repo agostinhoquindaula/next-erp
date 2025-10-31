@@ -2,20 +2,20 @@
 
 namespace Modules\Finance\Filament\Resources;
 
-use Modules\Finance\Models\Finance;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Finance\Filament\Resources\FinanceResource\Pages;
+use Modules\Finance\Models\Finance;
 
 class FinanceResource extends Resource
 {
     protected static ?string $model = Finance::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Finance';
 
     public static function form(Form $form): Form

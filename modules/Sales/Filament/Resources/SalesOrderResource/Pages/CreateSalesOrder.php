@@ -3,8 +3,8 @@
 namespace Modules\Sales\Filament\Resources\SalesOrderResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Sales\Filament\Resources\SalesOrderResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\SalesOrderResource;
 
 class CreateSalesOrder extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateSalesOrder extends CreateRecord
     {
         ActivityLog::log(
             'sales_order_created',
-            'Created sales order: ' . $this->record->order_number,
+            'Created sales order: '.$this->record->order_number,
             $this->record
         );
     }
@@ -22,6 +22,7 @@ class CreateSalesOrder extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 }

@@ -2,9 +2,9 @@
 
 namespace Modules\Production\Resources\WorkOrderResource\Pages;
 
-use Modules\Production\Resources\WorkOrderResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Production\Resources\WorkOrderResource;
 
 class EditWorkOrder extends EditRecord
 {

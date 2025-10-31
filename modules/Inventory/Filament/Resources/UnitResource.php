@@ -5,8 +5,8 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\Unit;
 use Modules\Inventory\Filament\Resources\UnitResource\Pages;
+use Modules\Inventory\Models\Unit;
 
 class UnitResource extends Resource
 {
@@ -29,18 +29,18 @@ class UnitResource extends Resource
                             ->maxLength(50)
                             ->label('Unit Name')
                             ->helperText('e.g., Kilogram, Piece, Box, Liter'),
-                        
+
                         Forms\Components\TextInput::make('short_name')
                             ->required()
                             ->maxLength(10)
                             ->label('Short Name / Symbol')
                             ->helperText('e.g., kg, pcs, box, L'),
-                        
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->maxLength(500)
                             ->label('Description'),
-                        
+
                         Forms\Components\Toggle::make('is_active')
                             ->default(true)
                             ->label('Active'),
@@ -57,28 +57,28 @@ class UnitResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Unit Name'),
-                
+
                 Tables\Columns\TextColumn::make('short_name')
                     ->searchable()
                     ->sortable()
                     ->label('Symbol')
                     ->badge()
                     ->color('primary'),
-                
+
                 Tables\Columns\TextColumn::make('products_count')
                     ->counts('products')
                     ->label('Products Using')
                     ->sortable(),
-                
+
                 Tables\Columns\TextColumn::make('description')
                     ->limit(50)
                     ->label('Description')
                     ->toggleable(),
-                
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()
                     ->label('Active'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

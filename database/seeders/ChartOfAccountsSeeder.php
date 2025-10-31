@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Modules\Finance\Models\Account;
 
 class ChartOfAccountsSeeder extends Seeder

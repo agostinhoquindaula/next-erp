@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\Inventory\Models\Category;
 use Modules\Inventory\Models\Brand;
+use Modules\Inventory\Models\Category;
 use Modules\Inventory\Models\Unit;
 
 class InventoryMasterDataSeeder extends Seeder

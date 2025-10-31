@@ -2,27 +2,27 @@
 
 namespace Modules\Finance\Resources;
 
-use Modules\Finance\Resources\JournalResource\Pages;
-use Modules\Finance\Models\Journal;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
+use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Modules\Finance\Models\Journal;
+use Modules\Finance\Resources\JournalResource\Pages;
 
 class JournalResource extends Resource
 {
     protected static ?string $model = Journal::class;
-    
+
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    
+
     protected static ?string $navigationGroup = 'Finance';
-    
+
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
@@ -37,16 +37,16 @@ class JournalResource extends Resource
                             ->dehydrated(false)
                             ->placeholder('Auto-generated')
                             ->helperText('Automatically generated on save'),
-                            
+
                         Forms\Components\DatePicker::make('date')
                             ->required()
                             ->default(now())
                             ->native(false),
-                            
+
                         Forms\Components\TextInput::make('reference')
                             ->maxLength(100)
                             ->placeholder('e.g., INV-001, PO-002'),
-                            
+
                         Forms\Components\Select::make('status')
                             ->options([
                                 'draft' => 'Draft',
@@ -57,13 +57,13 @@ class JournalResource extends Resource
                             ->required()
                             ->native(false)
                             ->disabled(fn (?Journal $record) => $record && $record->status === 'posted'),
-                            
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
-                    
+
                 Section::make('Journal Entries')
                     ->schema([
                         Forms\Components\Repeater::make('journalEntries')
@@ -77,7 +77,7 @@ class JournalResource extends Resource
                                     ->required()
                                     ->columnSpan(2)
                                     ->getOptionLabelFromRecordUsing(fn ($record) => "{$record->code} - {$record->name}"),
-                                    
+
                                 Forms\Components\TextInput::make('debit')
                                     ->label('Debit')
                                     ->numeric()
@@ -103,7 +103,7 @@ class JournalResource extends Resource
                                             $set('debit', 0);
                                         }
                                     }),
-                                    
+
                                 Forms\Components\TextInput::make('description')
                                     ->columnSpan(2)
                                     ->placeholder('Entry description'),
@@ -119,17 +119,17 @@ class JournalResource extends Resource
                                 $set('total_debit_display', $totalDebit);
                                 $set('total_credit_display', $totalCredit);
                             }),
-                            
+
                         Forms\Components\Grid::make(3)
                             ->schema([
                                 Forms\Components\Placeholder::make('total_debit_display')
                                     ->label('Total Debit')
-                                    ->content(fn ($state) => '$' . number_format($state ?? 0, 2)),
-                                    
+                                    ->content(fn ($state) => '$'.number_format($state ?? 0, 2)),
+
                                 Forms\Components\Placeholder::make('total_credit_display')
                                     ->label('Total Credit')
-                                    ->content(fn ($state) => '$' . number_format($state ?? 0, 2)),
-                                    
+                                    ->content(fn ($state) => '$'.number_format($state ?? 0, 2)),
+
                                 Forms\Components\Placeholder::make('difference')
                                     ->label('Difference')
                                     ->content(function (Get $get) {
@@ -137,11 +137,12 @@ class JournalResource extends Resource
                                         $credit = $get('total_credit_display') ?? 0;
                                         $diff = abs($debit - $credit);
                                         $color = $diff == 0 ? 'success' : 'danger';
+
                                         return new \Illuminate\Support\HtmlString(
-                                            "<span class='text-{$color}-600 font-bold'>$" .
-                                            number_format($diff, 2) .
-                                            ($diff == 0 ? ' ✓' : ' ✗') .
-                                            "</span>"
+                                            "<span class='text-{$color}-600 font-bold'>$".
+                                            number_format($diff, 2).
+                                            ($diff == 0 ? ' ✓' : ' ✗').
+                                            '</span>'
                                         );
                                     }),
                             ]),
@@ -159,15 +160,15 @@ class JournalResource extends Resource
                     ->sortable()
                     ->copyable()
                     ->weight('bold'),
-                    
+
                 Tables\Columns\TextColumn::make('date')
                     ->date()
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('reference')
                     ->searchable()
                     ->placeholder('—'),
-                    
+
                 Tables\Columns\TextColumn::make('description')
                     ->limit(40)
                     ->tooltip(function (Tables\Columns\TextColumn $column): ?string {
@@ -175,21 +176,22 @@ class JournalResource extends Resource
                         if (strlen($state) <= 40) {
                             return null;
                         }
+
                         return $state;
                     }),
-                    
+
                 Tables\Columns\TextColumn::make('total_debit')
                     ->label('Total Debit')
                     ->money('USD')
                     ->sortable()
                     ->weight('bold'),
-                    
+
                 Tables\Columns\TextColumn::make('total_credit')
                     ->label('Total Credit')
                     ->money('USD')
                     ->sortable()
                     ->weight('bold'),
-                    
+
                 Tables\Columns\IconColumn::make('is_balanced')
                     ->label('Balanced')
                     ->boolean()
@@ -198,7 +200,7 @@ class JournalResource extends Resource
                     ->trueColor('success')
                     ->falseColor('danger')
                     ->getStateUsing(fn (Journal $record) => $record->isBalanced()),
-                    
+
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -208,12 +210,12 @@ class JournalResource extends Resource
                     })
                     ->formatStateUsing(fn (string $state): string => ucfirst($state))
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Created By')
                     ->sortable()
                     ->toggleable(),
-                    
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -227,7 +229,7 @@ class JournalResource extends Resource
                         'reversed' => 'Reversed',
                     ])
                     ->multiple(),
-                    
+
                 Tables\Filters\Filter::make('date')
                     ->form([
                         Forms\Components\DatePicker::make('from'),
@@ -284,7 +286,7 @@ class JournalResource extends Resource
             'edit' => Pages\EditJournal::route('/{record}/edit'),
         ];
     }
-    
+
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()

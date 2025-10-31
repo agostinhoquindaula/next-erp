@@ -4,8 +4,8 @@ namespace Modules\Inventory\Filament\Resources\BrandResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Inventory\Filament\Resources\BrandResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\BrandResource;
 
 class EditBrand extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditBrand extends EditRecord
     {
         ActivityLog::log(
             'brand_updated',
-            'Updated brand: ' . $this->record->name,
+            'Updated brand: '.$this->record->name,
             $this->record
         );
     }

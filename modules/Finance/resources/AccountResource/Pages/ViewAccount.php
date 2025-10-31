@@ -2,11 +2,11 @@
 
 namespace Modules\Finance\Resources\AccountResource\Pages;
 
-use Modules\Finance\Resources\AccountResource;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists;
 use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Finance\Resources\AccountResource;
 
 class ViewAccount extends ViewRecord
 {
@@ -18,7 +18,7 @@ class ViewAccount extends ViewRecord
             Actions\EditAction::make(),
         ];
     }
-    
+
     public function infolist(Infolist $infolist): Infolist
     {
         return $infolist
@@ -56,7 +56,7 @@ class ViewAccount extends ViewRecord
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
-                    
+
                 Infolists\Components\Section::make('Sub-Accounts')
                     ->schema([
                         Infolists\Components\RepeatableEntry::make('children')

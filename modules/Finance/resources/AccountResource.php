@@ -2,26 +2,25 @@
 
 namespace Modules\Finance\Resources;
 
-use Modules\Finance\Resources\AccountResource\Pages;
-use Modules\Finance\Models\Account;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Support\Colors\Color;
+use Modules\Finance\Models\Account;
+use Modules\Finance\Resources\AccountResource\Pages;
 
 class AccountResource extends Resource
 {
     protected static ?string $model = Account::class;
-    
+
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
-    
+
     protected static ?string $navigationGroup = 'Finance';
-    
+
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -36,12 +35,12 @@ class AccountResource extends Resource
                             ->maxLength(20)
                             ->placeholder('e.g., 1000')
                             ->helperText('Unique account code'),
-                            
+
                         Forms\Components\TextInput::make('name')
                             ->required()
                             ->maxLength(100)
                             ->placeholder('e.g., Cash in Bank'),
-                            
+
                         Forms\Components\Select::make('type')
                             ->options([
                                 'asset' => 'Asset',
@@ -52,7 +51,7 @@ class AccountResource extends Resource
                             ])
                             ->required()
                             ->native(false),
-                            
+
                         Forms\Components\Select::make('parent_id')
                             ->label('Parent Account')
                             ->relationship('parent', 'name')
@@ -60,11 +59,11 @@ class AccountResource extends Resource
                             ->preload()
                             ->placeholder('Select parent account (optional)')
                             ->helperText('Leave empty for top-level accounts'),
-                            
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->columnSpanFull(),
-                            
+
                         Forms\Components\Toggle::make('is_active')
                             ->label('Active')
                             ->default(true),
@@ -82,12 +81,12 @@ class AccountResource extends Resource
                     ->sortable()
                     ->copyable()
                     ->weight('bold'),
-                    
+
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable()
                     ->description(fn (Account $record): ?string => $record->parent?->name),
-                    
+
                 Tables\Columns\TextColumn::make('type')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -99,20 +98,20 @@ class AccountResource extends Resource
                     })
                     ->formatStateUsing(fn (string $state): string => ucfirst($state))
                     ->sortable(),
-                    
+
                 Tables\Columns\TextColumn::make('balance')
                     ->label('Balance')
                     ->money('USD')
                     ->sortable()
                     ->color(fn ($state): string => $state >= 0 ? 'success' : 'danger')
                     ->weight('bold'),
-                    
+
                 Tables\Columns\TextColumn::make('children_count')
                     ->label('Sub-Accounts')
                     ->counts('children')
                     ->badge()
                     ->color('gray'),
-                    
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Status')
                     ->boolean()
@@ -120,7 +119,7 @@ class AccountResource extends Resource
                     ->falseIcon('heroicon-o-x-circle')
                     ->trueColor('success')
                     ->falseColor('danger'),
-                    
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -136,14 +135,14 @@ class AccountResource extends Resource
                         'expense' => 'Expense',
                     ])
                     ->multiple(),
-                    
+
                 SelectFilter::make('is_active')
                     ->label('Status')
                     ->options([
                         1 => 'Active',
                         0 => 'Inactive',
                     ]),
-                    
+
                 Tables\Filters\TrashedFilter::make(),
             ])
             ->actions([
@@ -179,7 +178,7 @@ class AccountResource extends Resource
             'edit' => Pages\EditAccount::route('/{record}/edit'),
         ];
     }
-    
+
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()

@@ -2,10 +2,10 @@
 
 namespace Modules\Purchasing\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
 use Modules\Inventory\Models\Warehouse;
 
 class GoodsReceipt extends Model
@@ -66,7 +66,7 @@ class GoodsReceipt extends Model
 
         static::creating(function ($receipt) {
             if (empty($receipt->receipt_number)) {
-                $receipt->receipt_number = 'GR-' . date('Ymd') . '-' . str_pad(
+                $receipt->receipt_number = 'GR-'.date('Ymd').'-'.str_pad(
                     GoodsReceipt::whereDate('created_at', today())->count() + 1,
                     4,
                     '0',

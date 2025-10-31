@@ -2,9 +2,9 @@
 
 namespace Modules\Purchasing\Resources\VendorResource\Pages;
 
-use Modules\Purchasing\Resources\VendorResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Purchasing\Resources\VendorResource;
 
 class ListVendors extends ListRecords
 {

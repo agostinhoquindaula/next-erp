@@ -3,8 +3,8 @@
 namespace Modules\Sales\Filament\Resources\QuotationResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Sales\Filament\Resources\QuotationResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\QuotationResource;
 
 class CreateQuotation extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateQuotation extends CreateRecord
     {
         ActivityLog::log(
             'quotation_created',
-            'Created quotation: ' . $this->record->quotation_number,
+            'Created quotation: '.$this->record->quotation_number,
             $this->record
         );
     }
@@ -22,6 +22,7 @@ class CreateQuotation extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 }

@@ -2,14 +2,14 @@
 
 namespace Modules\Production\Resources\BillOfMaterialResource\Pages;
 
-use Modules\Production\Resources\BillOfMaterialResource;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
-use Filament\Infolists\Infolist;
-use Filament\Infolists\Components\Section;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\Section;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Production\Resources\BillOfMaterialResource;
 
 class ViewBillOfMaterial extends ViewRecord
 {

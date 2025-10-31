@@ -205,6 +205,6 @@ class FinanceSeeder extends Seeder
         ]);
 
         $this->command->info('✓ Finance module seeded successfully!');
-        $this->command->info('  - Created ' . Account::count() . ' chart of accounts');
+        $this->command->info('  - Created '.Account::count().' chart of accounts');
     }
 }

@@ -2,11 +2,11 @@
 
 namespace Modules\Purchasing\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PurchaseOrder extends Model
 {
@@ -85,6 +85,7 @@ class PurchaseOrder extends Model
     {
         $totalOrdered = $this->items->sum('quantity');
         $totalReceived = $this->received_quantity;
+
         return $totalOrdered > 0 && $totalOrdered <= $totalReceived;
     }
 
@@ -95,7 +96,7 @@ class PurchaseOrder extends Model
 
         static::creating(function ($po) {
             if (empty($po->po_number)) {
-                $po->po_number = 'PO-' . date('Ymd') . '-' . str_pad(
+                $po->po_number = 'PO-'.date('Ymd').'-'.str_pad(
                     PurchaseOrder::whereDate('created_at', today())->count() + 1,
                     4,
                     '0',

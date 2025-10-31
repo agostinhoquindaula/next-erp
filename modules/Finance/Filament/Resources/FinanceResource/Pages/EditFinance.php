@@ -2,9 +2,9 @@
 
 namespace Modules\Finance\Filament\Resources\FinanceResource\Pages;
 
-use Modules\Finance\Filament\Resources\FinanceResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Finance\Filament\Resources\FinanceResource;
 
 class EditFinance extends EditRecord
 {

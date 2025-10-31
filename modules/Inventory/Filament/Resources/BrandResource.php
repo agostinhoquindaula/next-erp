@@ -5,9 +5,9 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\Brand;
-use Modules\Inventory\Filament\Resources\BrandResource\Pages;
 use Illuminate\Support\Str;
+use Modules\Inventory\Filament\Resources\BrandResource\Pages;
+use Modules\Inventory\Models\Brand;
 
 class BrandResource extends Resource
 {
@@ -33,18 +33,18 @@ class BrandResource extends Resource
                                 $set('slug', Str::slug($state));
                             })
                             ->label('Brand Name'),
-                        
+
                         Forms\Components\TextInput::make('slug')
                             ->required()
                             ->maxLength(100)
                             ->unique(ignoreRecord: true)
                             ->label('Slug'),
-                        
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->maxLength(500)
                             ->label('Description'),
-                        
+
                         Forms\Components\Toggle::make('is_active')
                             ->default(true)
                             ->label('Active'),
@@ -61,21 +61,21 @@ class BrandResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Brand Name'),
-                
+
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable()
                     ->label('Slug')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('products_count')
                     ->counts('products')
                     ->label('Products')
                     ->sortable(),
-                
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()
                     ->label('Active'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -15,18 +15,18 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // Core & Security
             EnhancedRolesAndPermissionsSeeder::class,
-            
+
             // Finance Module - Chart of Accounts
             ChartOfAccountsSeeder::class,
-            
+
             // Inventory Module - Master Data
             WarehouseSeeder::class,
             InventoryMasterDataSeeder::class,
-            
+
             // Sales & Purchasing - Sample Data
             SampleCustomersSeeder::class,
             SampleVendorsSeeder::class,
-            
+
             // Production (if exists)
             // ProductionSeeder::class,
         ]);

@@ -4,8 +4,8 @@ namespace Modules\Sales\Filament\Resources\SalesOrderResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Sales\Filament\Resources\SalesOrderResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\SalesOrderResource;
 
 class EditSalesOrder extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditSalesOrder extends EditRecord
     {
         ActivityLog::log(
             'sales_order_updated',
-            'Updated sales order: ' . $this->record->order_number,
+            'Updated sales order: '.$this->record->order_number,
             $this->record
         );
     }

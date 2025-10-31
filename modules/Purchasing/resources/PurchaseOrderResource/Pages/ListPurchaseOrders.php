@@ -2,9 +2,9 @@
 
 namespace Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
 
-use Modules\Purchasing\Resources\PurchaseOrderResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Purchasing\Resources\PurchaseOrderResource;
 
 class ListPurchaseOrders extends ListRecords
 {

@@ -3,11 +3,11 @@
 namespace App\Listeners;
 
 use App\Events\PurchaseOrderReceived;
-use Modules\Finance\Models\Journal;
-use Modules\Finance\Models\JournalEntry;
-use Modules\Finance\Models\Account;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Finance\Models\Account;
+use Modules\Finance\Models\Journal;
+use Modules\Finance\Models\JournalEntry;
 
 class RecordPurchaseExpense
 {
@@ -25,8 +25,9 @@ class RecordPurchaseExpense
             $accountsPayable = Account::where('code', '2000')->first(); // Accounts Payable
             $taxReceivableAccount = Account::where('code', '1500')->first(); // Tax Receivable
 
-            if (!$inventoryAccount || !$accountsPayable) {
+            if (! $inventoryAccount || ! $accountsPayable) {
                 Log::warning('Required accounts not found for purchase journal entry');
+
                 return;
             }
 
@@ -73,7 +74,7 @@ class RecordPurchaseExpense
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error recording purchase expense: ' . $e->getMessage());
+            Log::error('Error recording purchase expense: '.$e->getMessage());
             throw $e;
         }
     }

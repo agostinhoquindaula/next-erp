@@ -2,12 +2,12 @@
 
 namespace Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
 
-use Modules\Purchasing\Resources\PurchaseOrderResource;
-use Modules\Purchasing\Models\PurchaseOrder;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists;
 use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Purchasing\Models\PurchaseOrder;
+use Modules\Purchasing\Resources\PurchaseOrderResource;
 
 class ViewPurchaseOrder extends ViewRecord
 {

@@ -2,8 +2,8 @@
 
 namespace Modules\Production\Resources\BillOfMaterialResource\Pages;
 
-use Modules\Production\Resources\BillOfMaterialResource;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Production\Resources\BillOfMaterialResource;
 
 class CreateBillOfMaterial extends CreateRecord
 {

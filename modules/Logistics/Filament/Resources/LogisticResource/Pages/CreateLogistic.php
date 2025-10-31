@@ -2,9 +2,8 @@
 
 namespace Modules\Logistics\Filament\Resources\LogisticResource\Pages;
 
-use Modules\Logistics\Filament\Resources\LogisticResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Logistics\Filament\Resources\LogisticResource;
 
 class CreateLogistic extends CreateRecord
 {

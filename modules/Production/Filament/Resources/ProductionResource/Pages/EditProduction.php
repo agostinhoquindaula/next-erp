@@ -2,9 +2,9 @@
 
 namespace Modules\Production\Filament\Resources\ProductionResource\Pages;
 
-use Modules\Production\Filament\Resources\ProductionResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Production\Filament\Resources\ProductionResource;
 
 class EditProduction extends EditRecord
 {

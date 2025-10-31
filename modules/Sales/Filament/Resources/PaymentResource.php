@@ -5,8 +5,8 @@ namespace Modules\Sales\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Sales\Models\Payment;
 use Modules\Sales\Filament\Resources\PaymentResource\Pages;
+use Modules\Sales\Models\Payment;
 
 class PaymentResource extends Resource
 {
@@ -26,11 +26,11 @@ class PaymentResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('payment_number')
                             ->required()
-                            ->default(fn () => 'PAY-' . date('Ymd') . '-' . str_pad(Payment::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
+                            ->default(fn () => 'PAY-'.date('Ymd').'-'.str_pad(Payment::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
                             ->label('Payment Number'),
-                        
+
                         Forms\Components\Select::make('customer_id')
                             ->relationship('customer', 'name')
                             ->required()
@@ -42,7 +42,7 @@ class PaymentResource extends Resource
                                 $set('invoice_id', null);
                             })
                             ->label('Customer'),
-                        
+
                         Forms\Components\Select::make('invoice_id')
                             ->relationship('invoice', 'invoice_number', function ($query, Forms\Get $get) {
                                 $customerId = $get('customer_id');
@@ -50,25 +50,26 @@ class PaymentResource extends Resource
                                     return $query->where('customer_id', $customerId)
                                         ->where('status', '!=', 'cancelled');
                                 }
+
                                 return $query;
                             })
                             ->searchable()
                             ->preload()
                             ->label('Invoice')
                             ->helperText('Select the invoice this payment is for'),
-                        
+
                         Forms\Components\DatePicker::make('payment_date')
                             ->required()
                             ->default(now())
                             ->label('Payment Date'),
-                        
+
                         Forms\Components\TextInput::make('amount')
                             ->numeric()
                             ->required()
                             ->prefix('$')
                             ->minValue(0.01)
                             ->label('Amount'),
-                        
+
                         Forms\Components\Select::make('payment_method')
                             ->options([
                                 'cash' => 'Cash',
@@ -81,14 +82,14 @@ class PaymentResource extends Resource
                             ->label('Payment Method'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Payment Details')
                     ->schema([
                         Forms\Components\TextInput::make('reference_number')
                             ->maxLength(100)
                             ->label('Reference Number')
                             ->helperText('Transaction ID, Check number, etc.'),
-                        
+
                         Forms\Components\Textarea::make('notes')
                             ->rows(3)
                             ->maxLength(1000)
@@ -106,28 +107,28 @@ class PaymentResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Payment #'),
-                
+
                 Tables\Columns\TextColumn::make('customer.name')
                     ->searchable()
                     ->sortable()
                     ->label('Customer'),
-                
+
                 Tables\Columns\TextColumn::make('invoice.invoice_number')
                     ->searchable()
                     ->sortable()
                     ->label('Invoice #')
                     ->default('N/A'),
-                
+
                 Tables\Columns\TextColumn::make('payment_date')
                     ->date()
                     ->sortable()
                     ->label('Payment Date'),
-                
+
                 Tables\Columns\TextColumn::make('amount')
                     ->money('USD')
                     ->sortable()
                     ->label('Amount'),
-                
+
                 Tables\Columns\BadgeColumn::make('payment_method')
                     ->colors([
                         'success' => 'cash',
@@ -135,7 +136,7 @@ class PaymentResource extends Resource
                         'warning' => 'credit_card',
                         'secondary' => 'check',
                     ])
-                    ->formatStateUsing(fn ($state) => match($state) {
+                    ->formatStateUsing(fn ($state) => match ($state) {
                         'cash' => 'Cash',
                         'bank_transfer' => 'Bank Transfer',
                         'credit_card' => 'Credit Card',
@@ -143,16 +144,16 @@ class PaymentResource extends Resource
                         default => $state,
                     })
                     ->label('Method'),
-                
+
                 Tables\Columns\TextColumn::make('reference_number')
                     ->searchable()
                     ->label('Reference')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Recorded By')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -168,13 +169,13 @@ class PaymentResource extends Resource
                         'check' => 'Check',
                     ])
                     ->label('Payment Method'),
-                
+
                 Tables\Filters\SelectFilter::make('customer_id')
                     ->relationship('customer', 'name')
                     ->searchable()
                     ->preload()
                     ->label('Customer'),
-                
+
                 Tables\Filters\Filter::make('payment_date')
                     ->form([
                         Forms\Components\DatePicker::make('from')

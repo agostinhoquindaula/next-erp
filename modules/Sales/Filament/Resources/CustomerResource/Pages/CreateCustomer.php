@@ -3,8 +3,8 @@
 namespace Modules\Sales\Filament\Resources\CustomerResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Sales\Filament\Resources\CustomerResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\CustomerResource;
 
 class CreateCustomer extends CreateRecord
 {

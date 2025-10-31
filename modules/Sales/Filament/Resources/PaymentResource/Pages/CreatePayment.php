@@ -3,8 +3,8 @@
 namespace Modules\Sales\Filament\Resources\PaymentResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Sales\Filament\Resources\PaymentResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\PaymentResource;
 
 class CreatePayment extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreatePayment extends CreateRecord
     {
         ActivityLog::log(
             'payment_created',
-            'Created payment: ' . $this->record->payment_number . ' for $' . number_format($this->record->amount, 2),
+            'Created payment: '.$this->record->payment_number.' for $'.number_format($this->record->amount, 2),
             $this->record
         );
     }
@@ -22,6 +22,7 @@ class CreatePayment extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 }

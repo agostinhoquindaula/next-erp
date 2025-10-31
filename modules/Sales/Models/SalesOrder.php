@@ -2,9 +2,9 @@
 
 namespace Modules\Sales\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
 
 class SalesOrder extends Model
 {
@@ -96,8 +96,8 @@ class SalesOrder extends Model
         parent::boot();
 
         static::creating(function ($order) {
-            if (!$order->order_number) {
-                $order->order_number = 'SO-' . date('Ymd') . '-' . str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+            if (! $order->order_number) {
+                $order->order_number = 'SO-'.date('Ymd').'-'.str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
             }
         });
     }

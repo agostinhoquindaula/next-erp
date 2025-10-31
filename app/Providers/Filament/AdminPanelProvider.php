@@ -46,10 +46,10 @@ class AdminPanelProvider extends PanelProvider
                 // Core Module
                 \Modules\Core\Filament\Resources\CompanySettingResource::class,
                 \Modules\Core\Filament\Resources\ActivityLogResource::class,
-                
+
                 // HR Module
                 \Modules\HR\Filament\Resources\EmployeeResource::class,
-                
+
                 // Inventory Module
                 \Modules\Inventory\Filament\Resources\ProductResource::class,
                 \Modules\Inventory\Filament\Resources\CategoryResource::class,
@@ -57,18 +57,18 @@ class AdminPanelProvider extends PanelProvider
                 \Modules\Inventory\Filament\Resources\UnitResource::class,
                 \Modules\Inventory\Filament\Resources\WarehouseResource::class,
                 \Modules\Inventory\Filament\Resources\StockMovementResource::class,
-                
+
                 // Sales Module
                 \Modules\Sales\Filament\Resources\CustomerResource::class,
                 \Modules\Sales\Filament\Resources\QuotationResource::class,
                 \Modules\Sales\Filament\Resources\SalesOrderResource::class,
                 \Modules\Sales\Filament\Resources\InvoiceResource::class,
                 \Modules\Sales\Filament\Resources\PaymentResource::class,
-                
+
                 // Purchasing Module
                 \Modules\Purchasing\Resources\VendorResource::class,
                 \Modules\Purchasing\Resources\PurchaseOrderResource::class,
-                
+
                 // Finance Module
                 \Modules\Finance\Resources\AccountResource::class,
                 \Modules\Finance\Resources\JournalResource::class,

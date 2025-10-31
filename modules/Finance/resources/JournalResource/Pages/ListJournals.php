@@ -2,9 +2,9 @@
 
 namespace Modules\Finance\Resources\JournalResource\Pages;
 
-use Modules\Finance\Resources\JournalResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Finance\Resources\JournalResource;
 
 class ListJournals extends ListRecords
 {

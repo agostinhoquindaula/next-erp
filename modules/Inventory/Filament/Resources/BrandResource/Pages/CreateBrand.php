@@ -3,8 +3,8 @@
 namespace Modules\Inventory\Filament\Resources\BrandResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Inventory\Filament\Resources\BrandResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\BrandResource;
 
 class CreateBrand extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateBrand extends CreateRecord
     {
         ActivityLog::log(
             'brand_created',
-            'Created brand: ' . $this->record->name,
+            'Created brand: '.$this->record->name,
             $this->record
         );
     }

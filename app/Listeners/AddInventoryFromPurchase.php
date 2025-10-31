@@ -3,10 +3,10 @@
 namespace App\Listeners;
 
 use App\Events\PurchaseOrderReceived;
-use Modules\Inventory\Models\StockMovement;
-use Modules\Inventory\Models\StockLevel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Inventory\Models\StockLevel;
+use Modules\Inventory\Models\StockMovement;
 
 class AddInventoryFromPurchase
 {
@@ -27,9 +27,10 @@ class AddInventoryFromPurchase
 
                 // Get warehouse from goods receipt or use default
                 $warehouse = \Modules\Inventory\Models\Warehouse::where('is_default', true)->first();
-                
-                if (!$warehouse) {
+
+                if (! $warehouse) {
                     Log::warning('No default warehouse found for purchase order receipt');
+
                     continue;
                 }
 
@@ -66,7 +67,7 @@ class AddInventoryFromPurchase
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error adding inventory from purchase: ' . $e->getMessage());
+            Log::error('Error adding inventory from purchase: '.$e->getMessage());
             throw $e;
         }
     }

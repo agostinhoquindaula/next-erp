@@ -2,9 +2,9 @@
 
 namespace Modules\Reports\Filament\Resources\ReportResource\Pages;
 
-use Modules\Reports\Filament\Resources\ReportResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Reports\Filament\Resources\ReportResource;
 
 class ListReports extends ListRecords
 {

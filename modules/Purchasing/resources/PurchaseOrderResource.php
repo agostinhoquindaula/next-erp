@@ -2,18 +2,18 @@
 
 namespace Modules\Purchasing\Resources;
 
-use Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
-use Modules\Purchasing\Models\PurchaseOrder;
 use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
+use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Modules\Purchasing\Models\PurchaseOrder;
+use Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
 
 class PurchaseOrderResource extends Resource
 {
@@ -145,7 +145,7 @@ class PurchaseOrderResource extends Resource
 
                                 Forms\Components\Placeholder::make('total_price')
                                     ->label('Total')
-                                    ->content(fn (Get $get): string => '$' . number_format($get('total_price') ?? 0, 2)),
+                                    ->content(fn (Get $get): string => '$'.number_format($get('total_price') ?? 0, 2)),
                             ])
                             ->columns(9)
                             ->defaultItems(1)
@@ -177,19 +177,19 @@ class PurchaseOrderResource extends Resource
 
                         Forms\Components\Placeholder::make('subtotal_display')
                             ->label('Subtotal')
-                            ->content(fn (Get $get): string => '$' . number_format($get('subtotal') ?? 0, 2)),
+                            ->content(fn (Get $get): string => '$'.number_format($get('subtotal') ?? 0, 2)),
 
                         Forms\Components\Placeholder::make('tax_amount_display')
                             ->label('Tax Amount')
-                            ->content(fn (Get $get): string => '$' . number_format($get('tax_amount') ?? 0, 2)),
+                            ->content(fn (Get $get): string => '$'.number_format($get('tax_amount') ?? 0, 2)),
 
                         Forms\Components\Placeholder::make('discount_amount_display')
                             ->label('Discount Amount')
-                            ->content(fn (Get $get): string => '$' . number_format($get('discount_amount') ?? 0, 2)),
+                            ->content(fn (Get $get): string => '$'.number_format($get('discount_amount') ?? 0, 2)),
 
                         Forms\Components\Placeholder::make('total_amount_display')
                             ->label('Total Amount')
-                            ->content(fn (Get $get): string => '$' . number_format($get('total_amount') ?? 0, 2))
+                            ->content(fn (Get $get): string => '$'.number_format($get('total_amount') ?? 0, 2))
                             ->extraAttributes(['class' => 'font-bold text-lg']),
 
                         Forms\Components\Hidden::make('subtotal'),
@@ -226,6 +226,7 @@ class PurchaseOrderResource extends Resource
         $itemsSubtotal = $items->sum(function ($item) {
             $quantity = floatval($item['quantity'] ?? 0);
             $unitPrice = floatval($item['unit_price'] ?? 0);
+
             return $quantity * $unitPrice;
         });
 
@@ -234,6 +235,7 @@ class PurchaseOrderResource extends Resource
             $unitPrice = floatval($item['unit_price'] ?? 0);
             $discountRate = floatval($item['discount_rate'] ?? 0);
             $subtotal = $quantity * $unitPrice;
+
             return $subtotal * ($discountRate / 100);
         });
 
@@ -245,6 +247,7 @@ class PurchaseOrderResource extends Resource
             $subtotal = $quantity * $unitPrice;
             $discount = $subtotal * ($discountRate / 100);
             $taxable = $subtotal - $discount;
+
             return $taxable * ($taxRate / 100);
         });
 

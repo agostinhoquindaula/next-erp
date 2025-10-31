@@ -2,9 +2,9 @@
 
 namespace Modules\CRM\Filament\Resources\CRMResource\Pages;
 
-use Modules\CRM\Filament\Resources\CRMResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\CRM\Filament\Resources\CRMResource;
 
 class ListCRMs extends ListRecords
 {

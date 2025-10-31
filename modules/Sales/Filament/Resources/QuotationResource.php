@@ -3,11 +3,11 @@
 namespace Modules\Sales\Filament\Resources;
 
 use Filament\Forms;
+use Filament\Forms\Components\Repeater;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Sales\Models\Quotation;
 use Modules\Sales\Filament\Resources\QuotationResource\Pages;
-use Filament\Forms\Components\Repeater;
+use Modules\Sales\Models\Quotation;
 
 class QuotationResource extends Resource
 {
@@ -27,11 +27,11 @@ class QuotationResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('quotation_number')
                             ->required()
-                            ->default(fn () => 'QT-' . date('Ymd') . '-' . str_pad(Quotation::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
+                            ->default(fn () => 'QT-'.date('Ymd').'-'.str_pad(Quotation::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
                             ->label('Quotation Number'),
-                        
+
                         Forms\Components\Select::make('customer_id')
                             ->relationship('customer', 'name')
                             ->required()
@@ -43,17 +43,17 @@ class QuotationResource extends Resource
                                 Forms\Components\TextInput::make('phone'),
                             ])
                             ->label('Customer'),
-                        
+
                         Forms\Components\DatePicker::make('quotation_date')
                             ->required()
                             ->default(now())
                             ->label('Quotation Date'),
-                        
+
                         Forms\Components\DatePicker::make('valid_until')
                             ->required()
                             ->default(now()->addDays(30))
                             ->label('Valid Until'),
-                        
+
                         Forms\Components\Select::make('status')
                             ->options([
                                 'draft' => 'Draft',
@@ -67,7 +67,7 @@ class QuotationResource extends Resource
                             ->label('Status'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Line Items')
                     ->schema([
                         Repeater::make('items')
@@ -89,25 +89,25 @@ class QuotationResource extends Resource
                                         }
                                     })
                                     ->label('Product'),
-                                
+
                                 Forms\Components\Textarea::make('description')
                                     ->required()
                                     ->rows(2)
                                     ->label('Description'),
-                                
+
                                 Forms\Components\TextInput::make('quantity')
                                     ->numeric()
                                     ->required()
                                     ->default(1)
                                     ->minValue(0.01)
                                     ->label('Quantity'),
-                                
+
                                 Forms\Components\TextInput::make('unit_price')
                                     ->numeric()
                                     ->required()
                                     ->prefix('$')
                                     ->label('Unit Price'),
-                                
+
                                 Forms\Components\TextInput::make('discount_percentage')
                                     ->numeric()
                                     ->default(0)
@@ -115,7 +115,7 @@ class QuotationResource extends Resource
                                     ->minValue(0)
                                     ->maxValue(100)
                                     ->label('Discount %'),
-                                
+
                                 Forms\Components\TextInput::make('tax_percentage')
                                     ->numeric()
                                     ->default(0)
@@ -129,7 +129,7 @@ class QuotationResource extends Resource
                             ->addActionLabel('Add Line Item')
                             ->collapsible(),
                     ]),
-                
+
                 Forms\Components\Section::make('Totals & Terms')
                     ->schema([
                         Forms\Components\TextInput::make('tax_percentage')
@@ -137,18 +137,18 @@ class QuotationResource extends Resource
                             ->default(0)
                             ->suffix('%')
                             ->label('Overall Tax %'),
-                        
+
                         Forms\Components\TextInput::make('discount_percentage')
                             ->numeric()
                             ->default(0)
                             ->suffix('%')
                             ->label('Overall Discount %'),
-                        
+
                         Forms\Components\Textarea::make('notes')
                             ->rows(2)
                             ->maxLength(1000)
                             ->label('Notes'),
-                        
+
                         Forms\Components\Textarea::make('terms_conditions')
                             ->rows(3)
                             ->maxLength(2000)
@@ -169,27 +169,27 @@ class QuotationResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Quotation #'),
-                
+
                 Tables\Columns\TextColumn::make('customer.name')
                     ->searchable()
                     ->sortable()
                     ->label('Customer'),
-                
+
                 Tables\Columns\TextColumn::make('quotation_date')
                     ->date()
                     ->sortable()
                     ->label('Date'),
-                
+
                 Tables\Columns\TextColumn::make('valid_until')
                     ->date()
                     ->sortable()
                     ->label('Valid Until'),
-                
+
                 Tables\Columns\TextColumn::make('total')
                     ->money('USD')
                     ->sortable()
                     ->label('Total'),
-                
+
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'secondary' => 'draft',
@@ -199,11 +199,11 @@ class QuotationResource extends Resource
                         'warning' => 'expired',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Created By')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -220,13 +220,13 @@ class QuotationResource extends Resource
                         'expired' => 'Expired',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Filters\SelectFilter::make('customer_id')
                     ->relationship('customer', 'name')
                     ->searchable()
                     ->preload()
                     ->label('Customer'),
-                
+
                 Tables\Filters\Filter::make('quotation_date')
                     ->form([
                         Forms\Components\DatePicker::make('from')
@@ -248,7 +248,7 @@ class QuotationResource extends Resource
                     ->label('Convert to Order')
                     ->icon('heroicon-o-arrow-right-circle')
                     ->color('success')
-                    ->visible(fn ($record) => $record->status === 'accepted' && !$record->salesOrder)
+                    ->visible(fn ($record) => $record->status === 'accepted' && ! $record->salesOrder)
                     ->action(function ($record) {
                         // This will be implemented to convert quotation to sales order
                         // For now, just show notification

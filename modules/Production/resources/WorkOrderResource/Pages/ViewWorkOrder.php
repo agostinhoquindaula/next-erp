@@ -2,15 +2,13 @@
 
 namespace Modules\Production\Resources\WorkOrderResource\Pages;
 
-use Modules\Production\Resources\WorkOrderResource;
-use Modules\Production\Models\WorkOrder;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
-use Filament\Infolists\Infolist;
 use Filament\Infolists\Components\Section;
 use Filament\Infolists\Components\TextEntry;
-use Filament\Infolists\Components\IconEntry;
-use Filament\Support\Colors\Color;
+use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Production\Models\WorkOrder;
+use Modules\Production\Resources\WorkOrderResource;
 
 class ViewWorkOrder extends ViewRecord
 {

@@ -3,8 +3,8 @@
 namespace Modules\Sales\Filament\Resources\InvoiceResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Sales\Filament\Resources\InvoiceResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\InvoiceResource;
 
 class CreateInvoice extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateInvoice extends CreateRecord
     {
         ActivityLog::log(
             'invoice_created',
-            'Created invoice: ' . $this->record->invoice_number,
+            'Created invoice: '.$this->record->invoice_number,
             $this->record
         );
     }
@@ -22,6 +22,7 @@ class CreateInvoice extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 }

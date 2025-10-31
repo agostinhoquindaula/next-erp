@@ -2,16 +2,16 @@
 
 namespace Modules\Purchasing\Resources;
 
-use Modules\Purchasing\Resources\VendorResource\Pages;
-use Modules\Purchasing\Models\Vendor;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Filament\Forms\Components\Section;
-use Filament\Tables\Filters\SelectFilter;
+use Modules\Purchasing\Models\Vendor;
+use Modules\Purchasing\Resources\VendorResource\Pages;
 
 class VendorResource extends Resource
 {

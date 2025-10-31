@@ -3,8 +3,8 @@
 namespace Modules\Inventory\Filament\Resources\StockMovementResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Inventory\Filament\Resources\StockMovementResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\StockMovementResource;
 
 class CreateStockMovement extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateStockMovement extends CreateRecord
     {
         ActivityLog::log(
             'stock_movement_created',
-            'Created stock movement: ' . $this->record->type . ' - ' . $this->record->product->name . ' (' . $this->record->quantity . ')',
+            'Created stock movement: '.$this->record->type.' - '.$this->record->product->name.' ('.$this->record->quantity.')',
             $this->record
         );
     }
@@ -22,6 +22,7 @@ class CreateStockMovement extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 }

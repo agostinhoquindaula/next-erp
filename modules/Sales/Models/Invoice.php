@@ -64,7 +64,7 @@ class Invoice extends Model
         return $query->where('status', 'overdue')
             ->orWhere(function ($q) {
                 $q->where('status', 'pending')
-                  ->where('due_date', '<', now());
+                    ->where('due_date', '<', now());
             });
     }
 
@@ -73,8 +73,8 @@ class Invoice extends Model
         parent::boot();
 
         static::creating(function ($invoice) {
-            if (!$invoice->invoice_number) {
-                $invoice->invoice_number = 'INV-' . date('Ymd') . '-' . str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+            if (! $invoice->invoice_number) {
+                $invoice->invoice_number = 'INV-'.date('Ymd').'-'.str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
             }
         });
     }

@@ -4,8 +4,8 @@ namespace Modules\Sales\Filament\Resources\InvoiceResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Sales\Filament\Resources\InvoiceResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\InvoiceResource;
 
 class EditInvoice extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditInvoice extends EditRecord
     {
         ActivityLog::log(
             'invoice_updated',
-            'Updated invoice: ' . $this->record->invoice_number,
+            'Updated invoice: '.$this->record->invoice_number,
             $this->record
         );
     }

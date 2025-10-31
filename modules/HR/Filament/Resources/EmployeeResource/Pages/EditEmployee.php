@@ -2,9 +2,9 @@
 
 namespace Modules\HR\Filament\Resources\EmployeeResource\Pages;
 
-use Modules\HR\Filament\Resources\EmployeeResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\HR\Filament\Resources\EmployeeResource;
 
 class EditEmployee extends EditRecord
 {

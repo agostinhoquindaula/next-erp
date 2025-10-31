@@ -4,8 +4,8 @@ namespace Modules\Sales\Filament\Resources\QuotationResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Sales\Filament\Resources\QuotationResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\QuotationResource;
 
 class EditQuotation extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditQuotation extends EditRecord
     {
         ActivityLog::log(
             'quotation_updated',
-            'Updated quotation: ' . $this->record->quotation_number,
+            'Updated quotation: '.$this->record->quotation_number,
             $this->record
         );
     }

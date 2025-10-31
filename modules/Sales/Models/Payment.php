@@ -2,9 +2,9 @@
 
 namespace Modules\Sales\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
 
 class Payment extends Model
 {
@@ -47,8 +47,8 @@ class Payment extends Model
         parent::boot();
 
         static::creating(function ($payment) {
-            if (!$payment->payment_number) {
-                $payment->payment_number = 'PAY-' . date('Ymd') . '-' . str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+            if (! $payment->payment_number) {
+                $payment->payment_number = 'PAY-'.date('Ymd').'-'.str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
             }
         });
 
@@ -56,9 +56,9 @@ class Payment extends Model
             // Update invoice paid amount and status
             $invoice = $payment->invoice;
             $totalPaid = $invoice->payments()->sum('amount');
-            
+
             $invoice->paid_amount = $totalPaid;
-            
+
             if ($totalPaid >= $invoice->total) {
                 $invoice->status = 'paid';
             } elseif ($totalPaid > 0) {
@@ -66,7 +66,7 @@ class Payment extends Model
             } else {
                 $invoice->status = 'pending';
             }
-            
+
             $invoice->save();
         });
     }

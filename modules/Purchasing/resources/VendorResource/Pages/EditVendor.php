@@ -2,9 +2,9 @@
 
 namespace Modules\Purchasing\Resources\VendorResource\Pages;
 
-use Modules\Purchasing\Resources\VendorResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Purchasing\Resources\VendorResource;
 
 class EditVendor extends EditRecord
 {

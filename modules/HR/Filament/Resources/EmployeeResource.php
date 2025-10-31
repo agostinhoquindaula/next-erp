@@ -2,20 +2,20 @@
 
 namespace Modules\HR\Filament\Resources;
 
-use Modules\HR\Models\Employee;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\HR\Filament\Resources\EmployeeResource\Pages;
+use Modules\HR\Models\Employee;
 
 class EmployeeResource extends Resource
 {
     protected static ?string $model = Employee::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    
+
     protected static ?string $navigationGroup = 'HR';
 
     public static function form(Form $form): Form
@@ -44,7 +44,7 @@ class EmployeeResource extends Resource
                             ->maxLength(255),
                         Forms\Components\DatePicker::make('date_of_birth'),
                     ])->columns(2),
-                
+
                 Forms\Components\Section::make('Employment Details')
                     ->schema([
                         Forms\Components\DatePicker::make('hire_date')
@@ -78,7 +78,7 @@ class EmployeeResource extends Resource
                             ->default('active')
                             ->required(),
                     ])->columns(2),
-                
+
                 Forms\Components\Section::make('Address')
                     ->schema([
                         Forms\Components\Textarea::make('address')

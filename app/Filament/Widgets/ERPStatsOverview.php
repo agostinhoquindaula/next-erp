@@ -4,17 +4,17 @@ namespace App\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Modules\Sales\Models\SalesOrder;
-use Modules\Sales\Models\Invoice;
-use Modules\Inventory\Models\Product;
+use Illuminate\Support\Facades\DB;
 use Modules\Finance\Models\Account;
 use Modules\HR\Models\Employee;
-use Illuminate\Support\Facades\DB;
+use Modules\Inventory\Models\Product;
+use Modules\Sales\Models\Invoice;
+use Modules\Sales\Models\SalesOrder;
 
 class ERPStatsOverview extends BaseWidget
 {
     protected static ?int $sort = 1;
-    
+
     protected function getStats(): array
     {
         // Calculate total sales (current month)
@@ -45,23 +45,23 @@ class ERPStatsOverview extends BaseWidget
             ->count('products.id');
 
         return [
-            Stat::make('Total Sales (This Month)', 'Rp ' . number_format($totalSales, 0, ',', '.'))
+            Stat::make('Total Sales (This Month)', 'Rp '.number_format($totalSales, 0, ',', '.'))
                 ->description('Revenue from sales orders')
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
                 ->color('success')
                 ->chart([7, 3, 4, 5, 6, 3, 5, 3]),
 
-            Stat::make('Outstanding Invoices', 'Rp ' . number_format($outstandingInvoices, 0, ',', '.'))
+            Stat::make('Outstanding Invoices', 'Rp '.number_format($outstandingInvoices, 0, ',', '.'))
                 ->description('Unpaid customer invoices')
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('warning'),
 
-            Stat::make('Inventory Value', 'Rp ' . number_format($stockValue, 0, ',', '.'))
+            Stat::make('Inventory Value', 'Rp '.number_format($stockValue, 0, ',', '.'))
                 ->description('Total stock value')
                 ->descriptionIcon('heroicon-m-cube')
                 ->color('primary'),
 
-            Stat::make('Cash Balance', 'Rp ' . number_format($cashBalance, 0, ',', '.'))
+            Stat::make('Cash Balance', 'Rp '.number_format($cashBalance, 0, ',', '.'))
                 ->description('Current cash position')
                 ->descriptionIcon('heroicon-m-wallet')
                 ->color($cashBalance > 0 ? 'success' : 'danger'),

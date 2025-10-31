@@ -2,8 +2,8 @@
 
 namespace Modules\Production\Resources\WorkOrderResource\Pages;
 
-use Modules\Production\Resources\WorkOrderResource;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Production\Resources\WorkOrderResource;
 
 class CreateWorkOrder extends CreateRecord
 {

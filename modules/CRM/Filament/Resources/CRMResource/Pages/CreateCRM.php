@@ -2,9 +2,8 @@
 
 namespace Modules\CRM\Filament\Resources\CRMResource\Pages;
 
-use Modules\CRM\Filament\Resources\CRMResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\CRM\Filament\Resources\CRMResource;
 
 class CreateCRM extends CreateRecord
 {

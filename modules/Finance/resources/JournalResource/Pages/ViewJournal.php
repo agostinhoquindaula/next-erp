@@ -2,11 +2,11 @@
 
 namespace Modules\Finance\Resources\JournalResource\Pages;
 
-use Modules\Finance\Resources\JournalResource;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists;
 use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Finance\Resources\JournalResource;
 
 class ViewJournal extends ViewRecord
 {

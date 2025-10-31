@@ -3,9 +3,9 @@
 namespace Modules\Production\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Inventory\Models\Product;
 
 class BillOfMaterial extends Model
@@ -68,7 +68,7 @@ class BillOfMaterial extends Model
 
         static::creating(function ($bom) {
             if (empty($bom->bom_number)) {
-                $bom->bom_number = 'BOM-' . str_pad(
+                $bom->bom_number = 'BOM-'.str_pad(
                     (BillOfMaterial::withTrashed()->max('id') ?? 0) + 1,
                     6,
                     '0',

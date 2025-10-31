@@ -3,8 +3,8 @@
 namespace Modules\Inventory\Filament\Resources\CategoryResource\Pages;
 
 use Filament\Resources\Pages\CreateRecord;
-use Modules\Inventory\Filament\Resources\CategoryResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\CategoryResource;
 
 class CreateCategory extends CreateRecord
 {
@@ -14,7 +14,7 @@ class CreateCategory extends CreateRecord
     {
         ActivityLog::log(
             'category_created',
-            'Created category: ' . $this->record->name,
+            'Created category: '.$this->record->name,
             $this->record
         );
     }

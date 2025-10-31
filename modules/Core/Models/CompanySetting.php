@@ -34,6 +34,7 @@ class CompanySetting extends Model
     public static function get($key, $default = null)
     {
         $setting = static::first();
+
         return $setting ? ($setting->$key ?? $default) : $default;
     }
 
@@ -42,6 +43,7 @@ class CompanySetting extends Model
         $setting = static::firstOrCreate([]);
         $setting->$key = $value;
         $setting->save();
+
         return $setting;
     }
 }

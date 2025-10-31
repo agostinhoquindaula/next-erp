@@ -3,8 +3,8 @@
 namespace Modules\Finance\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Account extends Model
@@ -26,9 +26,13 @@ class Account extends Model
 
     // Account types
     const TYPE_ASSET = 'asset';
+
     const TYPE_LIABILITY = 'liability';
+
     const TYPE_EQUITY = 'equity';
+
     const TYPE_REVENUE = 'revenue';
+
     const TYPE_EXPENSE = 'expense';
 
     // Relationships
@@ -74,12 +78,12 @@ class Account extends Model
     {
         $debits = $this->journalEntries()->sum('debit');
         $credits = $this->journalEntries()->sum('credit');
-        
+
         // Assets and Expenses increase with debits
         if (in_array($this->type, [self::TYPE_ASSET, self::TYPE_EXPENSE])) {
             return $debits - $credits;
         }
-        
+
         // Liabilities, Equity, and Revenue increase with credits
         return $credits - $debits;
     }

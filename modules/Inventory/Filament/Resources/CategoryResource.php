@@ -5,9 +5,9 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\Category;
-use Modules\Inventory\Filament\Resources\CategoryResource\Pages;
 use Illuminate\Support\Str;
+use Modules\Inventory\Filament\Resources\CategoryResource\Pages;
+use Modules\Inventory\Models\Category;
 
 class CategoryResource extends Resource
 {
@@ -33,25 +33,25 @@ class CategoryResource extends Resource
                                 $set('slug', Str::slug($state));
                             })
                             ->label('Category Name'),
-                        
+
                         Forms\Components\TextInput::make('slug')
                             ->required()
                             ->maxLength(100)
                             ->unique(ignoreRecord: true)
                             ->label('Slug'),
-                        
+
                         Forms\Components\Select::make('parent_id')
                             ->relationship('parent', 'name')
                             ->searchable()
                             ->preload()
                             ->label('Parent Category')
                             ->helperText('Leave empty for root category'),
-                        
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->maxLength(500)
                             ->label('Description'),
-                        
+
                         Forms\Components\Toggle::make('is_active')
                             ->default(true)
                             ->label('Active'),
@@ -68,32 +68,32 @@ class CategoryResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Category Name'),
-                
+
                 Tables\Columns\TextColumn::make('parent.name')
                     ->searchable()
                     ->sortable()
                     ->label('Parent Category')
                     ->default('Root'),
-                
+
                 Tables\Columns\TextColumn::make('slug')
                     ->searchable()
                     ->label('Slug')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('products_count')
                     ->counts('products')
                     ->label('Products')
                     ->sortable(),
-                
+
                 Tables\Columns\TextColumn::make('children_count')
                     ->counts('children')
                     ->label('Sub-Categories')
                     ->sortable(),
-                
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()
                     ->label('Active'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -107,7 +107,7 @@ class CategoryResource extends Resource
                     ->trueLabel('Active only')
                     ->falseLabel('Inactive only')
                     ->native(false),
-                
+
                 Tables\Filters\SelectFilter::make('parent_id')
                     ->relationship('parent', 'name')
                     ->searchable()

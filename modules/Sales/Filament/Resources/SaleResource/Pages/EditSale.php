@@ -2,9 +2,9 @@
 
 namespace Modules\Sales\Filament\Resources\SaleResource\Pages;
 
-use Modules\Sales\Filament\Resources\SaleResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Sales\Filament\Resources\SaleResource;
 
 class EditSale extends EditRecord
 {

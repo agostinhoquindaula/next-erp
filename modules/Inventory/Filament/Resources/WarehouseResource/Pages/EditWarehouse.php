@@ -4,8 +4,8 @@ namespace Modules\Inventory\Filament\Resources\WarehouseResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Inventory\Filament\Resources\WarehouseResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\WarehouseResource;
 
 class EditWarehouse extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditWarehouse extends EditRecord
     {
         ActivityLog::log(
             'warehouse_updated',
-            'Updated warehouse: ' . $this->record->name,
+            'Updated warehouse: '.$this->record->name,
             $this->record
         );
     }

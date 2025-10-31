@@ -2,20 +2,20 @@
 
 namespace Modules\Production\Filament\Resources;
 
-use Modules\Production\Models\Production;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Production\Filament\Resources\ProductionResource\Pages;
+use Modules\Production\Models\Production;
 
 class ProductionResource extends Resource
 {
     protected static ?string $model = Production::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Production';
 
     public static function form(Form $form): Form

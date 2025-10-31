@@ -2,20 +2,20 @@
 
 namespace Modules\Purchasing\Filament\Resources;
 
-use Modules\Purchasing\Models\Purchasing;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Purchasing\Filament\Resources\PurchasingResource\Pages;
+use Modules\Purchasing\Models\Purchasing;
 
 class PurchasingResource extends Resource
 {
     protected static ?string $model = Purchasing::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Purchasing';
 
     public static function form(Form $form): Form

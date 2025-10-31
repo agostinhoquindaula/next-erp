@@ -2,12 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class RolePermissionSeeder extends Seeder
 {
@@ -23,25 +22,25 @@ class RolePermissionSeeder extends Seeder
             'create users',
             'edit users',
             'delete users',
-            
+
             // Role Management
             'view roles',
             'create roles',
             'edit roles',
             'delete roles',
-            
+
             // Permission Management
             'view permissions',
             'create permissions',
             'edit permissions',
             'delete permissions',
-            
+
             // HR Module
             'view employees',
             'create employees',
             'edit employees',
             'delete employees',
-            
+
             // General
             'access admin panel',
         ];
@@ -58,20 +57,20 @@ class RolePermissionSeeder extends Seeder
 
         // Assign permissions to roles
         $superAdminRole->givePermissionTo(Permission::all());
-        
+
         $adminRole->givePermissionTo([
             'view users', 'create users', 'edit users',
             'view roles', 'view permissions',
             'view employees', 'create employees', 'edit employees', 'delete employees',
             'access admin panel',
         ]);
-        
+
         $managerRole->givePermissionTo([
             'view users',
             'view employees', 'create employees', 'edit employees',
             'access admin panel',
         ]);
-        
+
         $staffRole->givePermissionTo([
             'view employees',
             'access admin panel',
@@ -86,7 +85,7 @@ class RolePermissionSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-        
+
         $superAdmin->assignRole('Super Admin');
 
         $this->command->info('Roles and permissions seeded successfully!');

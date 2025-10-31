@@ -2,9 +2,9 @@
 
 namespace Modules\Logistics\Filament\Resources\LogisticResource\Pages;
 
-use Modules\Logistics\Filament\Resources\LogisticResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Logistics\Filament\Resources\LogisticResource;
 
 class ListLogistics extends ListRecords
 {

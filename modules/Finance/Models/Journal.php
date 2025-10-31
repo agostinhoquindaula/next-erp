@@ -2,10 +2,10 @@
 
 namespace Modules\Finance\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
 
 class Journal extends Model
 {
@@ -24,7 +24,9 @@ class Journal extends Model
 
     // Status constants
     const STATUS_DRAFT = 'draft';
+
     const STATUS_POSTED = 'posted';
+
     const STATUS_REVERSED = 'reversed';
 
     // Relationships
@@ -54,7 +56,8 @@ class Journal extends Model
     {
         $date = now()->format('Ymd');
         $count = self::whereDate('created_at', today())->count() + 1;
-        return 'JRN-' . $date . '-' . str_pad($count, 4, '0', STR_PAD_LEFT);
+
+        return 'JRN-'.$date.'-'.str_pad($count, 4, '0', STR_PAD_LEFT);
     }
 
     // Helper methods

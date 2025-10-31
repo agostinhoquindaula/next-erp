@@ -101,6 +101,6 @@ class PurchasingSeeder extends Seeder
         }
 
         $this->command->info('✓ Purchasing module seeded successfully!');
-        $this->command->info('  - Created ' . Vendor::count() . ' vendors');
+        $this->command->info('  - Created '.Vendor::count().' vendors');
     }
 }

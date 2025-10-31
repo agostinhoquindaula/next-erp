@@ -2,20 +2,20 @@
 
 namespace Modules\Reports\Filament\Resources;
 
-use Modules\Reports\Models\Report;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Reports\Filament\Resources\ReportResource\Pages;
+use Modules\Reports\Models\Report;
 
 class ReportResource extends Resource
 {
     protected static ?string $model = Report::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Reports';
 
     public static function form(Form $form): Form

@@ -3,11 +3,11 @@
 namespace Modules\Sales\Filament\Resources;
 
 use Filament\Forms;
+use Filament\Forms\Components\Repeater;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Sales\Models\SalesOrder;
 use Modules\Sales\Filament\Resources\SalesOrderResource\Pages;
-use Filament\Forms\Components\Repeater;
+use Modules\Sales\Models\SalesOrder;
 
 class SalesOrderResource extends Resource
 {
@@ -27,33 +27,33 @@ class SalesOrderResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('order_number')
                             ->required()
-                            ->default(fn () => 'SO-' . date('Ymd') . '-' . str_pad(SalesOrder::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
+                            ->default(fn () => 'SO-'.date('Ymd').'-'.str_pad(SalesOrder::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
                             ->label('Order Number'),
-                        
+
                         Forms\Components\Select::make('customer_id')
                             ->relationship('customer', 'name')
                             ->required()
                             ->searchable()
                             ->preload()
                             ->label('Customer'),
-                        
+
                         Forms\Components\Select::make('quotation_id')
                             ->relationship('quotation', 'quotation_number')
                             ->searchable()
                             ->preload()
                             ->label('From Quotation')
                             ->helperText('Optional: Link to original quotation'),
-                        
+
                         Forms\Components\DatePicker::make('order_date')
                             ->required()
                             ->default(now())
                             ->label('Order Date'),
-                        
+
                         Forms\Components\DatePicker::make('delivery_date')
                             ->label('Expected Delivery Date'),
-                        
+
                         Forms\Components\Select::make('status')
                             ->options([
                                 'pending' => 'Pending',
@@ -66,7 +66,7 @@ class SalesOrderResource extends Resource
                             ->required()
                             ->default('pending')
                             ->label('Status'),
-                        
+
                         Forms\Components\Select::make('payment_status')
                             ->options([
                                 'unpaid' => 'Unpaid',
@@ -78,7 +78,7 @@ class SalesOrderResource extends Resource
                             ->label('Payment Status'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Order Items')
                     ->schema([
                         Repeater::make('items')
@@ -100,25 +100,25 @@ class SalesOrderResource extends Resource
                                         }
                                     })
                                     ->label('Product'),
-                                
+
                                 Forms\Components\Textarea::make('description')
                                     ->required()
                                     ->rows(2)
                                     ->label('Description'),
-                                
+
                                 Forms\Components\TextInput::make('quantity')
                                     ->numeric()
                                     ->required()
                                     ->default(1)
                                     ->minValue(0.01)
                                     ->label('Quantity'),
-                                
+
                                 Forms\Components\TextInput::make('unit_price')
                                     ->numeric()
                                     ->required()
                                     ->prefix('$')
                                     ->label('Unit Price'),
-                                
+
                                 Forms\Components\TextInput::make('discount_percentage')
                                     ->numeric()
                                     ->default(0)
@@ -126,7 +126,7 @@ class SalesOrderResource extends Resource
                                     ->minValue(0)
                                     ->maxValue(100)
                                     ->label('Discount %'),
-                                
+
                                 Forms\Components\TextInput::make('tax_percentage')
                                     ->numeric()
                                     ->default(0)
@@ -140,7 +140,7 @@ class SalesOrderResource extends Resource
                             ->addActionLabel('Add Order Item')
                             ->collapsible(),
                     ]),
-                
+
                 Forms\Components\Section::make('Shipping & Additional Info')
                     ->schema([
                         Forms\Components\TextInput::make('shipping_cost')
@@ -148,11 +148,11 @@ class SalesOrderResource extends Resource
                             ->default(0)
                             ->prefix('$')
                             ->label('Shipping Cost'),
-                        
+
                         Forms\Components\Textarea::make('shipping_address')
                             ->rows(3)
                             ->label('Shipping Address'),
-                        
+
                         Forms\Components\Textarea::make('notes')
                             ->rows(2)
                             ->maxLength(1000)
@@ -170,28 +170,28 @@ class SalesOrderResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Order #'),
-                
+
                 Tables\Columns\TextColumn::make('customer.name')
                     ->searchable()
                     ->sortable()
                     ->label('Customer'),
-                
+
                 Tables\Columns\TextColumn::make('order_date')
                     ->date()
                     ->sortable()
                     ->label('Order Date'),
-                
+
                 Tables\Columns\TextColumn::make('delivery_date')
                     ->date()
                     ->sortable()
                     ->label('Delivery Date')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('total')
                     ->money('USD')
                     ->sortable()
                     ->label('Total'),
-                
+
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'secondary' => 'pending',
@@ -202,7 +202,7 @@ class SalesOrderResource extends Resource
                         'danger' => 'cancelled',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Columns\BadgeColumn::make('payment_status')
                     ->colors([
                         'danger' => 'unpaid',
@@ -210,7 +210,7 @@ class SalesOrderResource extends Resource
                         'success' => 'paid',
                     ])
                     ->label('Payment'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -228,7 +228,7 @@ class SalesOrderResource extends Resource
                         'cancelled' => 'Cancelled',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Filters\SelectFilter::make('payment_status')
                     ->options([
                         'unpaid' => 'Unpaid',
@@ -236,7 +236,7 @@ class SalesOrderResource extends Resource
                         'paid' => 'Paid',
                     ])
                     ->label('Payment Status'),
-                
+
                 Tables\Filters\SelectFilter::make('customer_id')
                     ->relationship('customer', 'name')
                     ->searchable()
@@ -251,7 +251,7 @@ class SalesOrderResource extends Resource
                     ->label('Create Invoice')
                     ->icon('heroicon-o-document-text')
                     ->color('success')
-                    ->visible(fn ($record) => !$record->invoice && $record->status !== 'cancelled')
+                    ->visible(fn ($record) => ! $record->invoice && $record->status !== 'cancelled')
                     ->action(function ($record) {
                         \Filament\Notifications\Notification::make()
                             ->title('Coming Soon')

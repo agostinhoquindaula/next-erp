@@ -2,9 +2,9 @@
 
 namespace Modules\Sales\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
 
 class Quotation extends Model
 {
@@ -88,8 +88,8 @@ class Quotation extends Model
         parent::boot();
 
         static::creating(function ($quotation) {
-            if (!$quotation->quotation_number) {
-                $quotation->quotation_number = 'QT-' . date('Ymd') . '-' . str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+            if (! $quotation->quotation_number) {
+                $quotation->quotation_number = 'QT-'.date('Ymd').'-'.str_pad(static::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
             }
         });
     }

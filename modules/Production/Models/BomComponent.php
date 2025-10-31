@@ -40,6 +40,7 @@ class BomComponent extends Model
     public function getAdjustedQuantityAttribute()
     {
         $scrap = $this->scrap_percentage / 100;
+
         return $this->quantity * (1 + $scrap);
     }
 

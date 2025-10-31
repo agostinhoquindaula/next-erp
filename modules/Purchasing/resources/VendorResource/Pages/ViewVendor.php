@@ -2,11 +2,11 @@
 
 namespace Modules\Purchasing\Resources\VendorResource\Pages;
 
-use Modules\Purchasing\Resources\VendorResource;
 use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
 use Filament\Infolists;
 use Filament\Infolists\Infolist;
+use Filament\Resources\Pages\ViewRecord;
+use Modules\Purchasing\Resources\VendorResource;
 
 class ViewVendor extends ViewRecord
 {

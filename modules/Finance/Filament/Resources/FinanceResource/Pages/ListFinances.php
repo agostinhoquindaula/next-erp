@@ -2,9 +2,9 @@
 
 namespace Modules\Finance\Filament\Resources\FinanceResource\Pages;
 
-use Modules\Finance\Filament\Resources\FinanceResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Finance\Filament\Resources\FinanceResource;
 
 class ListFinances extends ListRecords
 {

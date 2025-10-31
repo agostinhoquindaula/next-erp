@@ -5,8 +5,8 @@ namespace Modules\Core\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Core\Models\ActivityLog;
 use Modules\Core\Filament\Resources\ActivityLogResource\Pages;
+use Modules\Core\Models\ActivityLog;
 
 class ActivityLogResource extends Resource
 {
@@ -26,32 +26,32 @@ class ActivityLogResource extends Resource
                     ->relationship('user', 'name')
                     ->disabled()
                     ->label('User'),
-                
+
                 Forms\Components\TextInput::make('subject_type')
                     ->disabled()
                     ->label('Subject Type'),
-                
+
                 Forms\Components\TextInput::make('subject_id')
                     ->disabled()
                     ->label('Subject ID'),
-                
+
                 Forms\Components\TextInput::make('action')
                     ->disabled()
                     ->label('Action'),
-                
+
                 Forms\Components\Textarea::make('description')
                     ->disabled()
                     ->rows(3)
                     ->label('Description'),
-                
+
                 Forms\Components\KeyValue::make('properties')
                     ->disabled()
                     ->label('Properties'),
-                
+
                 Forms\Components\TextInput::make('ip_address')
                     ->disabled()
                     ->label('IP Address'),
-                
+
                 Forms\Components\Textarea::make('user_agent')
                     ->disabled()
                     ->rows(2)
@@ -67,7 +67,7 @@ class ActivityLogResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('User'),
-                
+
                 Tables\Columns\TextColumn::make('action')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -77,20 +77,20 @@ class ActivityLogResource extends Resource
                         default => 'gray',
                     })
                     ->searchable(),
-                
+
                 Tables\Columns\TextColumn::make('description')
                     ->limit(50)
                     ->searchable(),
-                
+
                 Tables\Columns\TextColumn::make('subject_type')
                     ->label('Module')
                     ->formatStateUsing(fn ($state) => class_basename($state))
                     ->searchable(),
-                
+
                 Tables\Columns\TextColumn::make('ip_address')
                     ->label('IP')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -104,7 +104,7 @@ class ActivityLogResource extends Resource
                         'deleted' => 'Deleted',
                         'viewed' => 'Viewed',
                     ]),
-                
+
                 Tables\Filters\Filter::make('created_at')
                     ->form([
                         Forms\Components\DatePicker::make('created_from'),

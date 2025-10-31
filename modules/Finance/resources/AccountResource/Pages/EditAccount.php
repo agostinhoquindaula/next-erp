@@ -2,9 +2,9 @@
 
 namespace Modules\Finance\Resources\AccountResource\Pages;
 
-use Modules\Finance\Resources\AccountResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Finance\Resources\AccountResource;
 
 class EditAccount extends EditRecord
 {
@@ -19,7 +19,7 @@ class EditAccount extends EditRecord
             Actions\RestoreAction::make(),
         ];
     }
-    
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

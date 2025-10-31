@@ -2,9 +2,8 @@
 
 namespace Modules\Inventory\Filament\Resources\InventoryResource\Pages;
 
-use Modules\Inventory\Filament\Resources\InventoryResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Inventory\Filament\Resources\InventoryResource;
 
 class CreateInventory extends CreateRecord
 {

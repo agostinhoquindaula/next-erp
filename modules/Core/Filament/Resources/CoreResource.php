@@ -2,20 +2,20 @@
 
 namespace Modules\Core\Filament\Resources;
 
-use Modules\Core\Models\Core;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Core\Filament\Resources\CoreResource\Pages;
+use Modules\Core\Models\Core;
 
 class CoreResource extends Resource
 {
     protected static ?string $model = Core::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Core';
 
     public static function form(Form $form): Form

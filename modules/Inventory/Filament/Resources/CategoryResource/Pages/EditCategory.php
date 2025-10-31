@@ -4,8 +4,8 @@ namespace Modules\Inventory\Filament\Resources\CategoryResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Inventory\Filament\Resources\CategoryResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\CategoryResource;
 
 class EditCategory extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditCategory extends EditRecord
     {
         ActivityLog::log(
             'category_updated',
-            'Updated category: ' . $this->record->name,
+            'Updated category: '.$this->record->name,
             $this->record
         );
     }

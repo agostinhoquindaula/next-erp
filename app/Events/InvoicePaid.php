@@ -2,15 +2,16 @@
 
 namespace App\Events;
 
-use Modules\Sales\Models\Invoice;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Modules\Sales\Models\Invoice;
 
 class InvoicePaid
 {
     use Dispatchable, SerializesModels;
 
     public Invoice $invoice;
+
     public float $amount;
 
     /**

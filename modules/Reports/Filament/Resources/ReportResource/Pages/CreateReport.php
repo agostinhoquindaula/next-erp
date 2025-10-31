@@ -2,9 +2,8 @@
 
 namespace Modules\Reports\Filament\Resources\ReportResource\Pages;
 
-use Modules\Reports\Filament\Resources\ReportResource;
-use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Reports\Filament\Resources\ReportResource;
 
 class CreateReport extends CreateRecord
 {

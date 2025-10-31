@@ -2,9 +2,9 @@
 
 namespace App\Events;
 
-use Modules\Sales\Models\SalesOrder;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Modules\Sales\Models\SalesOrder;
 
 class SalesOrderDelivered
 {

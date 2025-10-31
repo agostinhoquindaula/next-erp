@@ -4,8 +4,8 @@ namespace Modules\Inventory\Filament\Resources\UnitResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Inventory\Filament\Resources\UnitResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Inventory\Filament\Resources\UnitResource;
 
 class EditUnit extends EditRecord
 {
@@ -23,7 +23,7 @@ class EditUnit extends EditRecord
     {
         ActivityLog::log(
             'unit_updated',
-            'Updated unit: ' . $this->record->name,
+            'Updated unit: '.$this->record->name,
             $this->record
         );
     }

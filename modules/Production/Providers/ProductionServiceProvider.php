@@ -3,7 +3,6 @@
 namespace Modules\Production\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Route;
 
 class ProductionServiceProvider extends ServiceProvider
 {
@@ -20,8 +19,20 @@ class ProductionServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'production');
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+        $migrationsPath = __DIR__ . '/../database/migrations';
+        $viewsPath = __DIR__ . '/../resources/views';
+        $routesPath = __DIR__ . '/../routes/web.php';
+
+        if (is_dir($migrationsPath)) {
+            $this->loadMigrationsFrom($migrationsPath);
+        }
+
+        if (is_dir($viewsPath)) {
+            $this->loadViewsFrom($viewsPath, 'production');
+        }
+
+        if (file_exists($routesPath)) {
+            $this->loadRoutesFrom($routesPath);
+        }
     }
 }

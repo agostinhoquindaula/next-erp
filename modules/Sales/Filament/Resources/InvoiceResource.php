@@ -5,8 +5,8 @@ namespace Modules\Sales\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Sales\Models\Invoice;
 use Modules\Sales\Filament\Resources\InvoiceResource\Pages;
+use Modules\Sales\Models\Invoice;
 
 class InvoiceResource extends Resource
 {
@@ -26,35 +26,35 @@ class InvoiceResource extends Resource
                     ->schema([
                         Forms\Components\TextInput::make('invoice_number')
                             ->required()
-                            ->default(fn () => 'INV-' . date('Ymd') . '-' . str_pad(Invoice::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
+                            ->default(fn () => 'INV-'.date('Ymd').'-'.str_pad(Invoice::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT))
                             ->disabled()
                             ->dehydrated()
                             ->label('Invoice Number'),
-                        
+
                         Forms\Components\Select::make('customer_id')
                             ->relationship('customer', 'name')
                             ->required()
                             ->searchable()
                             ->preload()
                             ->label('Customer'),
-                        
+
                         Forms\Components\Select::make('sales_order_id')
                             ->relationship('salesOrder', 'order_number')
                             ->searchable()
                             ->preload()
                             ->label('From Sales Order')
                             ->helperText('Optional: Link to sales order'),
-                        
+
                         Forms\Components\DatePicker::make('invoice_date')
                             ->required()
                             ->default(now())
                             ->label('Invoice Date'),
-                        
+
                         Forms\Components\DatePicker::make('due_date')
                             ->required()
                             ->default(now()->addDays(30))
                             ->label('Due Date'),
-                        
+
                         Forms\Components\Select::make('status')
                             ->options([
                                 'draft' => 'Draft',
@@ -68,7 +68,7 @@ class InvoiceResource extends Resource
                             ->label('Status'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Financial Details')
                     ->schema([
                         Forms\Components\TextInput::make('subtotal')
@@ -76,25 +76,25 @@ class InvoiceResource extends Resource
                             ->required()
                             ->prefix('$')
                             ->label('Subtotal'),
-                        
+
                         Forms\Components\TextInput::make('tax_amount')
                             ->numeric()
                             ->default(0)
                             ->prefix('$')
                             ->label('Tax Amount'),
-                        
+
                         Forms\Components\TextInput::make('discount_amount')
                             ->numeric()
                             ->default(0)
                             ->prefix('$')
                             ->label('Discount Amount'),
-                        
+
                         Forms\Components\TextInput::make('total')
                             ->numeric()
                             ->required()
                             ->prefix('$')
                             ->label('Total Amount'),
-                        
+
                         Forms\Components\TextInput::make('paid_amount')
                             ->numeric()
                             ->default(0)
@@ -105,14 +105,14 @@ class InvoiceResource extends Resource
                             ->helperText('Updated automatically when payments are recorded'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Additional Information')
                     ->schema([
                         Forms\Components\Textarea::make('notes')
                             ->rows(3)
                             ->maxLength(1000)
                             ->label('Notes'),
-                        
+
                         Forms\Components\Textarea::make('terms_conditions')
                             ->rows(3)
                             ->maxLength(2000)
@@ -131,38 +131,38 @@ class InvoiceResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->label('Invoice #'),
-                
+
                 Tables\Columns\TextColumn::make('customer.name')
                     ->searchable()
                     ->sortable()
                     ->label('Customer'),
-                
+
                 Tables\Columns\TextColumn::make('invoice_date')
                     ->date()
                     ->sortable()
                     ->label('Invoice Date'),
-                
+
                 Tables\Columns\TextColumn::make('due_date')
                     ->date()
                     ->sortable()
                     ->label('Due Date'),
-                
+
                 Tables\Columns\TextColumn::make('total')
                     ->money('USD')
                     ->sortable()
                     ->label('Total'),
-                
+
                 Tables\Columns\TextColumn::make('paid_amount')
                     ->money('USD')
                     ->sortable()
                     ->label('Paid'),
-                
+
                 Tables\Columns\TextColumn::make('balance')
                     ->money('USD')
                     ->label('Balance')
                     ->getStateUsing(fn ($record) => $record->total - $record->paid_amount)
                     ->color(fn ($state) => $state > 0 ? 'danger' : 'success'),
-                
+
                 Tables\Columns\BadgeColumn::make('status')
                     ->colors([
                         'secondary' => 'draft',
@@ -172,7 +172,7 @@ class InvoiceResource extends Resource
                         'warning' => 'cancelled',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -189,13 +189,13 @@ class InvoiceResource extends Resource
                         'cancelled' => 'Cancelled',
                     ])
                     ->label('Status'),
-                
+
                 Tables\Filters\SelectFilter::make('customer_id')
                     ->relationship('customer', 'name')
                     ->searchable()
                     ->preload()
                     ->label('Customer'),
-                
+
                 Tables\Filters\Filter::make('overdue')
                     ->query(fn ($query) => $query->where('due_date', '<', now())->where('status', '!=', 'paid'))
                     ->label('Overdue Only'),

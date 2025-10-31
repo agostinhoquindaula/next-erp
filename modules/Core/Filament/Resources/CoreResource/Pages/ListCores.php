@@ -2,9 +2,9 @@
 
 namespace Modules\Core\Filament\Resources\CoreResource\Pages;
 
-use Modules\Core\Filament\Resources\CoreResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Modules\Core\Filament\Resources\CoreResource;
 
 class ListCores extends ListRecords
 {

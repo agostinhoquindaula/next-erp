@@ -2,8 +2,8 @@
 
 namespace Modules\Finance\Resources\JournalResource\Pages;
 
-use Modules\Finance\Resources\JournalResource;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Finance\Resources\JournalResource;
 
 class CreateJournal extends CreateRecord
 {
@@ -12,6 +12,7 @@ class CreateJournal extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 

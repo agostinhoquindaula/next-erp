@@ -2,11 +2,11 @@
 
 namespace Modules\Production\Resources\WorkOrderResource\Pages;
 
-use Modules\Production\Resources\WorkOrderResource;
 use Filament\Actions;
-use Filament\Resources\Pages\ListRecords;
 use Filament\Resources\Components\Tab;
+use Filament\Resources\Pages\ListRecords;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\Production\Resources\WorkOrderResource;
 
 class ListWorkOrders extends ListRecords
 {

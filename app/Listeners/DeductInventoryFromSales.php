@@ -3,10 +3,10 @@
 namespace App\Listeners;
 
 use App\Events\SalesOrderDelivered;
-use Modules\Inventory\Models\StockMovement;
-use Modules\Inventory\Models\StockLevel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Modules\Inventory\Models\StockLevel;
+use Modules\Inventory\Models\StockMovement;
 
 class DeductInventoryFromSales
 {
@@ -27,9 +27,10 @@ class DeductInventoryFromSales
             foreach ($salesOrder->items as $item) {
                 // Get default warehouse (you can make this configurable)
                 $warehouse = \Modules\Inventory\Models\Warehouse::where('is_default', true)->first();
-                
-                if (!$warehouse) {
+
+                if (! $warehouse) {
                     Log::warning('No default warehouse found for sales order deduction');
+
                     continue;
                 }
 
@@ -66,7 +67,7 @@ class DeductInventoryFromSales
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            Log::error('Error deducting inventory from sales: ' . $e->getMessage());
+            Log::error('Error deducting inventory from sales: '.$e->getMessage());
             throw $e;
         }
     }

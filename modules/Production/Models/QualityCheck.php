@@ -2,9 +2,9 @@
 
 namespace Modules\Production\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\User;
 
 class QualityCheck extends Model
 {
@@ -47,6 +47,7 @@ class QualityCheck extends Model
         if ($this->sample_size == 0) {
             return 0;
         }
+
         return ($this->passed_count / $this->sample_size) * 100;
     }
 
@@ -55,6 +56,7 @@ class QualityCheck extends Model
         if ($this->sample_size == 0) {
             return 0;
         }
+
         return ($this->failed_count / $this->sample_size) * 100;
     }
 
@@ -65,7 +67,7 @@ class QualityCheck extends Model
 
         static::creating(function ($check) {
             if (empty($check->check_number)) {
-                $check->check_number = 'QC-' . date('Ymd') . '-' . str_pad(
+                $check->check_number = 'QC-'.date('Ymd').'-'.str_pad(
                     QualityCheck::whereDate('created_at', today())->count() + 1,
                     4,
                     '0',

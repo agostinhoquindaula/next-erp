@@ -5,8 +5,8 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\StockMovement;
 use Modules\Inventory\Filament\Resources\StockMovementResource\Pages;
+use Modules\Inventory\Models\StockMovement;
 
 class StockMovementResource extends Resource
 {
@@ -37,34 +37,34 @@ class StockMovementResource extends Resource
                             ->default('in')
                             ->reactive()
                             ->label('Movement Type'),
-                        
+
                         Forms\Components\Select::make('product_id')
                             ->relationship('product', 'name')
                             ->searchable()
                             ->preload()
                             ->required()
                             ->label('Product'),
-                        
+
                         Forms\Components\Select::make('warehouse_id')
                             ->relationship('warehouse', 'name')
                             ->searchable()
                             ->preload()
                             ->required()
                             ->label('Warehouse'),
-                        
+
                         Forms\Components\TextInput::make('quantity')
                             ->numeric()
                             ->required()
                             ->minValue(0.01)
                             ->label('Quantity'),
-                        
+
                         Forms\Components\DateTimePicker::make('movement_date')
                             ->required()
                             ->default(now())
                             ->label('Movement Date'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Reference Information')
                     ->schema([
                         Forms\Components\Select::make('reference_type')
@@ -75,12 +75,12 @@ class StockMovementResource extends Resource
                                 'manual' => 'Manual Adjustment',
                             ])
                             ->label('Reference Type'),
-                        
+
                         Forms\Components\TextInput::make('reference_number')
                             ->maxLength(100)
                             ->label('Reference Number')
                             ->helperText('PO number, SO number, or other reference'),
-                        
+
                         Forms\Components\Textarea::make('notes')
                             ->rows(3)
                             ->maxLength(1000)
@@ -98,7 +98,7 @@ class StockMovementResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->label('Date'),
-                
+
                 Tables\Columns\BadgeColumn::make('type')
                     ->colors([
                         'success' => 'in',
@@ -106,7 +106,7 @@ class StockMovementResource extends Resource
                         'warning' => 'transfer',
                         'secondary' => 'adjustment',
                     ])
-                    ->formatStateUsing(fn ($state) => match($state) {
+                    ->formatStateUsing(fn ($state) => match ($state) {
                         'in' => 'Stock In',
                         'out' => 'Stock Out',
                         'transfer' => 'Transfer',
@@ -114,50 +114,51 @@ class StockMovementResource extends Resource
                         default => $state,
                     })
                     ->label('Type'),
-                
+
                 Tables\Columns\TextColumn::make('product.name')
                     ->searchable()
                     ->sortable()
                     ->label('Product'),
-                
+
                 Tables\Columns\TextColumn::make('warehouse.name')
                     ->searchable()
                     ->sortable()
                     ->label('Warehouse'),
-                
+
                 Tables\Columns\TextColumn::make('quantity')
                     ->numeric()
                     ->sortable()
                     ->label('Quantity')
                     ->formatStateUsing(function ($state, $record) {
-                        $prefix = match($record->type) {
+                        $prefix = match ($record->type) {
                             'in', 'adjustment' => '+',
                             'out' => '-',
                             default => ''
                         };
-                        return $prefix . number_format($state, 2);
+
+                        return $prefix.number_format($state, 2);
                     })
-                    ->color(fn ($record) => match($record->type) {
+                    ->color(fn ($record) => match ($record->type) {
                         'in', 'adjustment' => 'success',
                         'out' => 'danger',
                         default => 'primary',
                     }),
-                
+
                 Tables\Columns\TextColumn::make('reference_type')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state ? ucwords(str_replace('_', ' ', $state)) : 'N/A')
                     ->label('Reference')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('reference_number')
                     ->searchable()
                     ->label('Ref #')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Recorded By')
                     ->toggleable(isToggledHiddenByDefault: true),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -173,19 +174,19 @@ class StockMovementResource extends Resource
                         'adjustment' => 'Adjustment',
                     ])
                     ->label('Movement Type'),
-                
+
                 Tables\Filters\SelectFilter::make('warehouse_id')
                     ->relationship('warehouse', 'name')
                     ->searchable()
                     ->preload()
                     ->label('Warehouse'),
-                
+
                 Tables\Filters\SelectFilter::make('product_id')
                     ->relationship('product', 'name')
                     ->searchable()
                     ->preload()
                     ->label('Product'),
-                
+
                 Tables\Filters\Filter::make('movement_date')
                     ->form([
                         Forms\Components\DatePicker::make('from')

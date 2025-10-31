@@ -2,8 +2,8 @@
 
 namespace Modules\Purchasing\Resources\PurchaseOrderResource\Pages;
 
-use Modules\Purchasing\Resources\PurchaseOrderResource;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Purchasing\Resources\PurchaseOrderResource;
 
 class CreatePurchaseOrder extends CreateRecord
 {
@@ -12,6 +12,7 @@ class CreatePurchaseOrder extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
+
         return $data;
     }
 

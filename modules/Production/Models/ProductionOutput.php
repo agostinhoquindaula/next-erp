@@ -2,9 +2,9 @@
 
 namespace Modules\Production\Models;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\User;
 
 class ProductionOutput extends Model
 {
@@ -47,6 +47,7 @@ class ProductionOutput extends Model
         if ($this->quantity_produced == 0) {
             return 0;
         }
+
         return ($this->quantity_accepted / $this->quantity_produced) * 100;
     }
 
@@ -57,7 +58,7 @@ class ProductionOutput extends Model
 
         static::creating(function ($output) {
             if (empty($output->output_number)) {
-                $output->output_number = 'OUT-' . date('Ymd') . '-' . str_pad(
+                $output->output_number = 'OUT-'.date('Ymd').'-'.str_pad(
                     ProductionOutput::whereDate('created_at', today())->count() + 1,
                     4,
                     '0',

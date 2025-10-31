@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class EnhancedRolesAndPermissionsSeeder extends Seeder
 {
@@ -122,6 +122,6 @@ class EnhancedRolesAndPermissionsSeeder extends Seeder
         $viewer->givePermissionTo($viewerPermissions);
 
         $this->command->info('Enhanced roles and permissions seeded successfully!');
-        $this->command->info('Created ' . count($permissions) . ' permissions and 8 roles.');
+        $this->command->info('Created '.count($permissions).' permissions and 8 roles.');
     }
 }

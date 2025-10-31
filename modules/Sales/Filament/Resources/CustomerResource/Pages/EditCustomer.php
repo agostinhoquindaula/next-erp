@@ -4,8 +4,8 @@ namespace Modules\Sales\Filament\Resources\CustomerResource\Pages;
 
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
-use Modules\Sales\Filament\Resources\CustomerResource;
 use Modules\Core\Models\ActivityLog;
+use Modules\Sales\Filament\Resources\CustomerResource;
 
 class EditCustomer extends EditRecord
 {

@@ -5,8 +5,8 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\Product;
 use Modules\Inventory\Filament\Resources\ProductResource\Pages;
+use Modules\Inventory\Models\Product;
 
 class ProductResource extends Resource
 {
@@ -29,17 +29,17 @@ class ProductResource extends Resource
                             ->unique(ignoreRecord: true)
                             ->label('SKU')
                             ->maxLength(255),
-                        
+
                         Forms\Components\TextInput::make('name')
                             ->required()
                             ->maxLength(255)
                             ->label('Product Name'),
-                        
+
                         Forms\Components\Textarea::make('description')
                             ->rows(3)
                             ->maxLength(1000)
                             ->label('Description'),
-                        
+
                         Forms\Components\Select::make('type')
                             ->options([
                                 'product' => 'Product',
@@ -49,18 +49,18 @@ class ProductResource extends Resource
                             ->required()
                             ->default('product')
                             ->label('Type'),
-                        
+
                         Forms\Components\Toggle::make('is_active')
                             ->default(true)
                             ->label('Active'),
-                        
+
                         Forms\Components\FileUpload::make('image')
                             ->image()
                             ->directory('products')
                             ->label('Product Image'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Classification')
                     ->schema([
                         Forms\Components\Select::make('category_id')
@@ -75,7 +75,7 @@ class ProductResource extends Resource
                                 Forms\Components\Textarea::make('description'),
                             ])
                             ->label('Category'),
-                        
+
                         Forms\Components\Select::make('brand_id')
                             ->relationship('brand', 'name')
                             ->searchable()
@@ -87,7 +87,7 @@ class ProductResource extends Resource
                                     ->required(),
                             ])
                             ->label('Brand'),
-                        
+
                         Forms\Components\Select::make('unit_id')
                             ->relationship('unit', 'name')
                             ->searchable()
@@ -99,14 +99,14 @@ class ProductResource extends Resource
                                     ->required(),
                             ])
                             ->label('Unit'),
-                        
+
                         Forms\Components\TextInput::make('barcode')
                             ->unique(ignoreRecord: true)
                             ->maxLength(255)
                             ->label('Barcode'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Pricing')
                     ->schema([
                         Forms\Components\TextInput::make('cost_price')
@@ -114,7 +114,7 @@ class ProductResource extends Resource
                             ->prefix('$')
                             ->default(0)
                             ->label('Cost Price'),
-                        
+
                         Forms\Components\TextInput::make('selling_price')
                             ->numeric()
                             ->prefix('$')
@@ -122,19 +122,19 @@ class ProductResource extends Resource
                             ->label('Selling Price'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Stock Management')
                     ->schema([
                         Forms\Components\TextInput::make('minimum_stock')
                             ->numeric()
                             ->default(0)
                             ->label('Minimum Stock'),
-                        
+
                         Forms\Components\TextInput::make('maximum_stock')
                             ->numeric()
                             ->default(0)
                             ->label('Maximum Stock'),
-                        
+
                         Forms\Components\TextInput::make('reorder_level')
                             ->numeric()
                             ->default(0)
@@ -152,31 +152,31 @@ class ProductResource extends Resource
                 Tables\Columns\ImageColumn::make('image')
                     ->size(50)
                     ->label('Image'),
-                
+
                 Tables\Columns\TextColumn::make('sku')
                     ->searchable()
                     ->sortable()
                     ->label('SKU'),
-                
+
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable()
                     ->label('Product Name'),
-                
+
                 Tables\Columns\TextColumn::make('category.name')
                     ->badge()
                     ->color('info')
                     ->searchable()
                     ->sortable()
                     ->label('Category'),
-                
+
                 Tables\Columns\TextColumn::make('brand.name')
                     ->badge()
                     ->color('success')
                     ->searchable()
                     ->sortable()
                     ->label('Brand'),
-                
+
                 Tables\Columns\TextColumn::make('type')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
@@ -186,30 +186,35 @@ class ProductResource extends Resource
                         default => 'gray',
                     })
                     ->label('Type'),
-                
+
                 Tables\Columns\TextColumn::make('cost_price')
                     ->money('USD')
                     ->sortable()
                     ->label('Cost'),
-                
+
                 Tables\Columns\TextColumn::make('selling_price')
                     ->money('USD')
                     ->sortable()
                     ->label('Price'),
-                
+
                 Tables\Columns\TextColumn::make('total_stock')
                     ->label('Stock')
                     ->badge()
                     ->color(function ($record): string {
                         $stock = $record->total_stock ?? 0;
-                        if ($stock <= 0) return 'danger';
-                        if ($stock <= $record->reorder_level) return 'warning';
+                        if ($stock <= 0) {
+                            return 'danger';
+                        }
+                        if ($stock <= $record->reorder_level) {
+                            return 'warning';
+                        }
+
                         return 'success';
                     }),
-                
+
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label('Active'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -220,11 +225,11 @@ class ProductResource extends Resource
                 Tables\Filters\SelectFilter::make('category_id')
                     ->relationship('category', 'name')
                     ->label('Category'),
-                
+
                 Tables\Filters\SelectFilter::make('brand_id')
                     ->relationship('brand', 'name')
                     ->label('Brand'),
-                
+
                 Tables\Filters\SelectFilter::make('type')
                     ->options([
                         'product' => 'Product',
@@ -232,13 +237,13 @@ class ProductResource extends Resource
                         'raw_material' => 'Raw Material',
                     ])
                     ->label('Type'),
-                
+
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Active')
                     ->placeholder('All products')
                     ->trueLabel('Active only')
                     ->falseLabel('Inactive only'),
-                
+
                 Tables\Filters\Filter::make('low_stock')
                     ->label('Low Stock')
                     ->query(fn ($query) => $query->lowStock()),

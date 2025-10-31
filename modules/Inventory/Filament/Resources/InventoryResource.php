@@ -2,20 +2,20 @@
 
 namespace Modules\Inventory\Filament\Resources;
 
-use Modules\Inventory\Models\Inventory;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Inventory\Filament\Resources\InventoryResource\Pages;
+use Modules\Inventory\Models\Inventory;
 
 class InventoryResource extends Resource
 {
     protected static ?string $model = Inventory::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Inventory';
 
     public static function form(Form $form): Form

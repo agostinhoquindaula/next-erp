@@ -2,20 +2,20 @@
 
 namespace Modules\Logistics\Filament\Resources;
 
-use Modules\Logistics\Models\Logistic;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Modules\Logistics\Filament\Resources\LogisticResource\Pages;
+use Modules\Logistics\Models\Logistic;
 
 class LogisticResource extends Resource
 {
     protected static ?string $model = Logistic::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    
+
     protected static ?string $navigationGroup = 'Logistics';
 
     public static function form(Form $form): Form

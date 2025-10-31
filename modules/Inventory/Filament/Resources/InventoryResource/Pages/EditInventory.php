@@ -2,9 +2,9 @@
 
 namespace Modules\Inventory\Filament\Resources\InventoryResource\Pages;
 
-use Modules\Inventory\Filament\Resources\InventoryResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Inventory\Filament\Resources\InventoryResource;
 
 class EditInventory extends EditRecord
 {

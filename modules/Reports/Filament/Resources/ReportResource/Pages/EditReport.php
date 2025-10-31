@@ -2,9 +2,9 @@
 
 namespace Modules\Reports\Filament\Resources\ReportResource\Pages;
 
-use Modules\Reports\Filament\Resources\ReportResource;
 use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
+use Modules\Reports\Filament\Resources\ReportResource;
 
 class EditReport extends EditRecord
 {

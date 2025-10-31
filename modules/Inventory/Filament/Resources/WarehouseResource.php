@@ -5,8 +5,8 @@ namespace Modules\Inventory\Filament\Resources;
 use Filament\Forms;
 use Filament\Resources\Resource;
 use Filament\Tables;
-use Modules\Inventory\Models\Warehouse;
 use Modules\Inventory\Filament\Resources\WarehouseResource\Pages;
+use Modules\Inventory\Models\Warehouse;
 
 class WarehouseResource extends Resource
 {
@@ -28,64 +28,64 @@ class WarehouseResource extends Resource
                             ->required()
                             ->maxLength(100)
                             ->label('Warehouse Name'),
-                        
+
                         Forms\Components\TextInput::make('code')
                             ->required()
                             ->maxLength(20)
                             ->unique(ignoreRecord: true)
                             ->label('Warehouse Code')
                             ->helperText('Unique identifier for this warehouse'),
-                        
+
                         Forms\Components\Toggle::make('is_active')
                             ->default(true)
                             ->label('Active'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Location Details')
                     ->schema([
                         Forms\Components\Textarea::make('address')
                             ->rows(2)
                             ->maxLength(500)
                             ->label('Address'),
-                        
+
                         Forms\Components\TextInput::make('city')
                             ->maxLength(100)
                             ->label('City'),
-                        
+
                         Forms\Components\TextInput::make('state')
                             ->maxLength(100)
                             ->label('State/Province'),
-                        
+
                         Forms\Components\TextInput::make('country')
                             ->maxLength(100)
                             ->default('Indonesia')
                             ->label('Country'),
-                        
+
                         Forms\Components\TextInput::make('postal_code')
                             ->maxLength(20)
                             ->label('Postal Code'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Contact Information')
                     ->schema([
                         Forms\Components\TextInput::make('phone')
                             ->tel()
                             ->maxLength(20)
                             ->label('Phone'),
-                        
+
                         Forms\Components\TextInput::make('email')
                             ->email()
                             ->maxLength(100)
                             ->label('Email'),
-                        
+
                         Forms\Components\TextInput::make('manager_name')
                             ->maxLength(100)
                             ->label('Manager Name'),
                     ])
                     ->columns(2),
-                
+
                 Forms\Components\Section::make('Additional Information')
                     ->schema([
                         Forms\Components\Textarea::make('description')
@@ -107,41 +107,41 @@ class WarehouseResource extends Resource
                     ->label('Code')
                     ->badge()
                     ->color('primary'),
-                
+
                 Tables\Columns\TextColumn::make('name')
                     ->searchable()
                     ->sortable()
                     ->label('Warehouse Name'),
-                
+
                 Tables\Columns\TextColumn::make('city')
                     ->searchable()
                     ->sortable()
                     ->label('City'),
-                
+
                 Tables\Columns\TextColumn::make('state')
                     ->searchable()
                     ->label('State')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('manager_name')
                     ->searchable()
                     ->label('Manager')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('phone')
                     ->searchable()
                     ->label('Phone')
                     ->toggleable(),
-                
+
                 Tables\Columns\TextColumn::make('stockLevels_count')
                     ->counts('stockLevels')
                     ->label('Products Stored')
                     ->sortable(),
-                
+
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()
                     ->label('Active'),
-                
+
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -155,7 +155,7 @@ class WarehouseResource extends Resource
                     ->trueLabel('Active only')
                     ->falseLabel('Inactive only')
                     ->native(false),
-                
+
                 Tables\Filters\Filter::make('city')
                     ->form([
                         Forms\Components\TextInput::make('city')
@@ -164,7 +164,7 @@ class WarehouseResource extends Resource
                     ->query(function ($query, array $data) {
                         return $query->when(
                             $data['city'],
-                            fn ($q) => $q->where('city', 'like', '%' . $data['city'] . '%')
+                            fn ($q) => $q->where('city', 'like', '%'.$data['city'].'%')
                         );
                     }),
             ])

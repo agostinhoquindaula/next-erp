@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Inventory\Models\Product;
 use Modules\Production\Models\BillOfMaterial;
 use Modules\Production\Models\BomComponent;
-use Modules\Inventory\Models\Product;
 
 class ProductionSeeder extends Seeder
 {
@@ -25,7 +25,7 @@ class ProductionSeeder extends Seeder
 
             // Get some products for components
             $products = Product::take(5)->get();
-            
+
             if ($products->count() >= 3) {
                 BomComponent::create([
                     'bom_id' => $laptopBom->id,
@@ -58,7 +58,7 @@ class ProductionSeeder extends Seeder
 
         // BOM 2: Gift Package
         $giftProduct = Product::where('name', 'LIKE', '%Gift%')->orWhere('name', 'LIKE', '%Package%')->first();
-        if (!$giftProduct) {
+        if (! $giftProduct) {
             $giftProduct = Product::skip(5)->first();
         }
 
@@ -73,7 +73,7 @@ class ProductionSeeder extends Seeder
             ]);
 
             $products = Product::skip(6)->take(4)->get();
-            
+
             if ($products->count() >= 3) {
                 BomComponent::create([
                     'bom_id' => $giftBom->id,
@@ -106,7 +106,7 @@ class ProductionSeeder extends Seeder
 
         // BOM 3: Office Desk Assembly
         $deskProduct = Product::where('name', 'LIKE', '%Desk%')->orWhere('name', 'LIKE', '%Table%')->first();
-        if (!$deskProduct) {
+        if (! $deskProduct) {
             $deskProduct = Product::skip(10)->first();
         }
 
@@ -121,7 +121,7 @@ class ProductionSeeder extends Seeder
             ]);
 
             $products = Product::skip(11)->take(5)->get();
-            
+
             if ($products->count() >= 4) {
                 BomComponent::create([
                     'bom_id' => $deskBom->id,
@@ -162,7 +162,7 @@ class ProductionSeeder extends Seeder
         }
 
         $this->command->info('✓ Production module seeded successfully');
-        $this->command->info('  - Created ' . BillOfMaterial::count() . ' BOMs');
-        $this->command->info('  - Created ' . BomComponent::count() . ' BOM components');
+        $this->command->info('  - Created '.BillOfMaterial::count().' BOMs');
+        $this->command->info('  - Created '.BomComponent::count().' BOM components');
     }
 }

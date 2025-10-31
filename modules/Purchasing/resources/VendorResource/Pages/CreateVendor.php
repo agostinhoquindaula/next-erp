@@ -2,8 +2,8 @@
 
 namespace Modules\Purchasing\Resources\VendorResource\Pages;
 
-use Modules\Purchasing\Resources\VendorResource;
 use Filament\Resources\Pages\CreateRecord;
+use Modules\Purchasing\Resources\VendorResource;
 
 class CreateVendor extends CreateRecord
 {
